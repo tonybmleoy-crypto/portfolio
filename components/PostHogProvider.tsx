@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { captureAnalytics, captureAnalyticsClick, captureCardImpression, initializeAnalytics, resetCardImpressions, takeEntryMethod } from "@/lib/analytics";
+import { getAnalyticsConsent, subscribeAnalyticsConsent } from "@/lib/analytics-consent";
 import { contentProgress, isCaseEngaged, pageContext } from "@/lib/analytics-rules";
 
 /** Production-only analytics, plus explicit actions and foreground engagement. */
 export function PostHogProvider() {
   const pathname = usePathname();
+  const consent = useSyncExternalStore(subscribeAnalyticsConsent, getAnalyticsConsent, () => null);
   const previousPath = useRef<string | null>(null);
 
   useEffect(() => {
@@ -20,6 +22,11 @@ export function PostHogProvider() {
   }, []);
 
   useEffect(() => {
+    if (consent !== "accepted") {
+      previousPath.current = null;
+      resetCardImpressions();
+      return;
+    }
     if (!pathname || !initializeAnalytics()) return;
     const context = pageContext(pathname);
     const firstPage = previousPath.current === null;
@@ -75,10 +82,10 @@ export function PostHogProvider() {
       window.removeEventListener("blur", sample);
       window.removeEventListener("scroll", sample);
     };
-  }, [pathname]);
+  }, [pathname, consent]);
 
   useEffect(() => {
-    if (!pathname || !initializeAnalytics() || typeof IntersectionObserver === "undefined") return;
+    if (consent !== "accepted" || !pathname || !initializeAnalytics() || typeof IntersectionObserver === "undefined") return;
     const observed = new Set<HTMLElement>();
     const pending = new Map<HTMLElement, number>();
     const visible = (element: HTMLElement) => {
@@ -125,7 +132,7 @@ export function PostHogProvider() {
       window.removeEventListener("focus", onVisibility);
       window.removeEventListener("blur", onVisibility);
     };
-  }, [pathname]);
+  }, [pathname, consent]);
 
   return null;
 }

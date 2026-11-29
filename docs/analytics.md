@@ -76,3 +76,57 @@ To add a placement, add a row to `SHORT_LINKS` and here. Do not reuse a path the
 site already serves (`/work`, `/en`, `/about`, `/playground`, `/admin`, `/lab`).
 
 Do not put names, email addresses or other personal data in campaign parameters.
+
+
+## Explicit analytics consent (version 1, 2026-11-29)
+
+PostHog is not initialized until an explicit `accepted` preference is present.
+The public RU/EN notice offers equally styled accept/decline actions. Settings
+and a `/privacy` or `/en/privacy` explanation are available at the bottom of public pages.
+The versioned preference expires 180 days after the decision, without sliding renewal.
+Missing, malformed, expired or blocked storage fails closed; an explicit choice can
+apply in memory for the current document when persistent storage is blocked.
+
+Legacy PostHog identity is removed when there is no valid consent. Revocation
+sets the preference first, opts out and clears project storage, then reloads to
+terminate SDK listeners and retries. Other tabs observe the storage event; expiry
+is checked on focus, visibility changes and every minute. In-flight requests made
+while consent was valid cannot be recalled. Already ingested events are not erased
+by withdrawing consent. Re-accepting after withdrawal starts a new browser identity.
+
+Allowed collection: native pageview/pageleave and the explicit events above.
+Autocapture, recordings, heatmaps, exception capture, surveys and flags are disabled.
+Requests are not batched. `before_send` rechecks consent and public-route exclusions,
+adds `consent_version = 1`, removes person updates and advertising click IDs, and
+strips URL fragments and all query parameters except the five UTM campaign tags
+(referrer URLs retain no query parameters). Never put personal information in UTM tags.
+No names, email addresses or contact-message contents are deliberately collected.
+PostHog IP anonymization is enabled in project settings. IPs still traverse the network.
+
+Browser identity cookie: up to 180 days; browser SDK storage is cleared when the
+fixed consent lifetime ends on a subsequent load/check. PostHog event retention:
+12-month default, verified via events-retention-get on 2026-11-29; deletion follows
+the provider's cleanup schedule. Retention was not shortened and historical data
+was not deleted as part of this change. Hosting request logs are separate.
+
+New consent-era reports require `consent_version = 1`, production host, external
+traffic, bot exclusion and project test-account filters. They represent consenting
+browsers only. Do not interpret consent rejection as a lost visit or infer acceptance
+rates from PostHog: no events are sent for users who decline. Compare the pre-consent
+and consent eras separately. First measured visit is not necessarily a person's
+first visit; browser resets and consent withdrawal can create new identities.
+
+
+Consent-era saved insights on dashboard 1145655:
+- `qGhirvhZ`: daily native lifecycle (`new`, `returning`, `resurrecting`). Returning
+  means active in consecutive daily periods; resurrecting means returning after a gap.
+- `0Eme68ox`: first-time weekly pageview retention, five intervals.
+- `HBbst9Ak`: first measured pageview → case viewed → contact intent, ordered,
+  browser/user aggregation across sessions, 30-day conversion window. Immature
+  entrants have not had all 30 days to convert. This does not cover contact actions
+  that do not follow a case view; use the existing visit→contact chart for those.
+
+On case pages, a persistent Cookies button also opens settings, since automatic
+next-case navigation can make the page footer difficult to reach.
+
+Verification: `node --experimental-strip-types --test scripts/analytics.test.mjs scripts/analytics-consent.test.mjs`.

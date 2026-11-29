@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MedeoSans } from "medeo-font/sans";
 import { MotionConfig } from "framer-motion";
 import { Preloader } from "@/components/Preloader";
+import { CookieConsent } from "@/components/CookieConsent";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { themeInitScript } from "@/components/ThemeToggle";
 import "./globals.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionConfig reducedMotion="user">
           <Preloader text={{ ru: "Антон Лопатин", en: "Anton Lopatin" }} />
           {children}
+          <CookieConsent />
         </MotionConfig>
       </body>
     </html>

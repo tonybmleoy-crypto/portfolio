@@ -2,6 +2,7 @@
 
 import posthog from "posthog-js";
 import { canCollect, MEASUREMENT_VERSION, pageContext } from "./analytics-rules";
+import { clearAnalyticsStorage, CONSENT_DAYS, CONSENT_VERSION, getAnalyticsConsent, subscribeAnalyticsConsent } from "./analytics-consent";
 
 type EventName = "portfolio_viewed" | "case_viewed" | "case_card_seen" | "case_selected" | "case_auto_advanced" | "case_engaged" | "case_scroll_depth" | "contact_opened" | "contact_intent" | "resume_opened" | "social_opened";
 type EventProperties = Record<string, string | number | boolean | null>;
@@ -11,6 +12,37 @@ let internal = false;
 let test = false;
 let pendingNavigation: { pathname: string; method: EntryMethod; at: number } | null = null;
 const seenCards = new Set<string>();
+const allowedEvents = new Set(["$pageview", "$pageleave", "portfolio_viewed", "case_viewed", "case_card_seen", "case_selected", "case_auto_advanced", "case_engaged", "case_scroll_depth", "contact_opened", "contact_intent", "resume_opened", "social_opened"]);
+
+function sanitizeUrl(value: string, campaign: boolean) {
+  try {
+    const url = new URL(value);
+    const tags = new URLSearchParams();
+    if (campaign) for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const tag = url.searchParams.get(key);
+      if (tag) tags.set(key, tag.slice(0, 200));
+    }
+    url.search = tags.toString();
+    url.hash = "";
+    return url.toString();
+  } catch { return ""; }
+}
+
+/** No SDK initialization or requests before explicit consent, including returning tabs. */
+export function syncAnalyticsConsent() {
+  if (getAnalyticsConsent() === "accepted") return;
+  if (initialized) {
+    posthog.opt_out_capturing();
+    clearAnalyticsStorage();
+    // Tear down SDK listeners/retries in this tab. In-flight accepted requests cannot be recalled.
+    window.location.reload();
+  } else clearAnalyticsStorage();
+}
+
+export function watchAnalyticsConsent() {
+  syncAnalyticsConsent();
+  return subscribeAnalyticsConsent(syncAnalyticsConsent);
+}
 
 export function resetCardImpressions() {
   seenCards.clear();
@@ -25,7 +57,7 @@ export function captureCardImpression(element: HTMLElement) {
   const position = Number(element.dataset.analyticsPosition);
   if (position > 0) properties.card_position = position;
   const key = JSON.stringify(properties);
-  if (seenCards.has(key)) return;
+  if (!initializeAnalytics() || seenCards.has(key)) return;
   seenCards.add(key);
   captureAnalytics("case_card_seen", properties);
 }
@@ -50,7 +82,12 @@ function trafficType() {
 }
 
 export function initializeAnalytics() {
-  if (typeof window === "undefined" || !canCollect(window.location.hostname, window.location.pathname)) return false;
+  if (typeof window === "undefined") return false;
+  if (getAnalyticsConsent() !== "accepted") {
+    syncAnalyticsConsent();
+    return false;
+  }
+  if (!canCollect(window.location.hostname, window.location.pathname)) return false;
   trafficType();
   if (initialized) return true;
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
@@ -61,18 +98,39 @@ export function initializeAnalytics() {
       api_host: host,
       capture_pageview: "history_change",
       person_profiles: "identified_only",
+      persistence: "localStorage+cookie",
+      cookie_expiration: CONSENT_DAYS,
+      cross_subdomain_cookie: false,
+      secure_cookie: window.location.protocol === "https:",
+      autocapture: false,
+      rageclick: false,
+      capture_dead_clicks: false,
+      capture_exceptions: false,
+      disable_session_recording: true,
+      enable_heatmaps: false,
+      disable_surveys: true,
+      advanced_disable_flags: true,
+      request_batching: false,
       defaults: "2025-05-24",
       before_send: (event) => {
-        if (!event || !canCollect(window.location.hostname, window.location.pathname)) return null;
+        if (!event || getAnalyticsConsent() !== "accepted" || !allowedEvents.has(event.event) || !canCollect(window.location.hostname, window.location.pathname)) return null;
+        const properties = { ...event.properties };
+        for (const [key, value] of Object.entries(properties)) {
+          if (typeof value === "string" && /url|referrer/i.test(key) && /^https?:/.test(value)) {
+            properties[key] = sanitizeUrl(value, !/referrer/i.test(key));
+          }
+          if (["$set", "$set_once", "gclid", "fbclid", "msclkid"].includes(key)) delete properties[key];
+        }
         const { publicPage: _publicPage, ...context } = pageContext(window.location.pathname);
         void _publicPage;
         return {
           ...event,
           properties: {
-            ...event.properties,
+            ...properties,
             ...context,
             measurement_version: MEASUREMENT_VERSION,
             analytics_traffic: trafficType(),
+            consent_version: CONSENT_VERSION,
           },
         };
       },
@@ -95,6 +153,7 @@ export function captureAnalytics(event: EventName, properties: EventProperties =
 }
 
 export function markCaseNavigation(href: string, method: "link" | "auto_scroll") {
+  if (getAnalyticsConsent() !== "accepted") return;
   pendingNavigation = { pathname: new URL(href, window.location.origin).pathname, method, at: Date.now() };
 }
 
@@ -106,6 +165,7 @@ export function takeEntryMethod(pathname: string, firstPage: boolean): EntryMeth
 }
 
 export function captureAnalyticsClick(event: MouseEvent) {
+  if (getAnalyticsConsent() !== "accepted") return;
   if (event.button > 1 || !(event.target instanceof Element)) return;
   const element = event.target.closest<HTMLElement>("[data-analytics-event]");
   if (!element) return;
