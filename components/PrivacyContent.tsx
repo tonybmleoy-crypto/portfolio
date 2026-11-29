@@ -2,30 +2,28 @@ import Link from "next/link";
 import { CookieSettingsButton } from "@/components/CookieConsent";
 import { getSocialLinks } from "@/lib/content";
 
+/**
+ * Only what the visitor needs to decide: who collects what, why, where it is
+ * kept and for how long, and how to say no.
+ */
 const copy = {
   ru: {
     back: "На главную", title: "Данные и cookies", updated: "Обновлено 29 ноября 2026 года",
-    intro: "Это портфолио Антона Лопатина. Аналитика помогает понять, какие работы интересны посетителям и удобно ли связаться со мной. Она включается только после нажатия «Разрешить аналитику».",
+    intro: "Это портфолио Антона Лопатина. Аналитика показывает, какие кейсы читают и удобно ли со мной связаться. Она работает только с твоего согласия.",
     sections: [
-      ["Что собирается после согласия", "Просмотры страниц, показ и ручной выбор карточек, глубина прокрутки кейсов и время в активной вкладке, открытие контактов, нажатия на Telegram, email, резюме и социальные ссылки. Также передаются случайные идентификаторы браузера и сессии, время события, тип устройства, браузер, ОС, источник перехода и метки кампаний UTM. IP-адрес обрабатывается при сетевом соединении; в проекте включена настройка его анонимизации."],
-      ["Что не включено", "Записи экрана, автоматический сбор всех кликов, рекламные пиксели и определение личности по имени или email не используются. Содержание писем и сообщений в Telegram сайту недоступно. Нажатие на контакт не означает, что сообщение отправлено. Из передаваемых URL убираются фрагменты и параметры, кроме меток UTM; из URL источника перехода убираются все параметры."],
-      ["Что хранится в браузере и как долго", "Выбор хранится в localStorage под ключом portfolio_analytics_consent до 180 дней с момента решения. После разрешения PostHog сохраняет случайный идентификатор и данные сессии в cookie ph_…_posthog и localStorage. Срок cookie — до 180 дней; по истечении согласия при следующем открытии или проверке страницы аналитика останавливается и её хранилище очищается. Выбор темы и исключение собственных тестовых визитов хранятся отдельно; они не используются для рекламного отслеживания."],
-      ["Где хранятся события", "Аналитические события отправляются в облачный проект PostHog в регионе ЕС. Для проекта действует стандартный период хранения событий 12 месяцев, удаление выполняется по графику сервиса. Хостинг Vercel отдельно обрабатывает технические запросы для работы сайта; этот переключатель управляет аналитикой PostHog."],
-      ["Как отказаться или изменить решение", "Открой «Настройки cookies» внизу страницы и выбери «Без аналитики». Дальнейший сбор прекратится, сохранённые идентификаторы этого проекта будут удалены из браузера, страница перезагрузится для остановки аналитики. Действия до согласия не записываются задним числом. Уже отправленные события не удаляются автоматически при отказе; для запроса об удалении данных можно связаться со мной. При повторном разрешении будет создан новый идентификатор."],
-      ["Ограничения статистики", "Отчёты описывают только посетителей, разрешивших аналитику. Другой браузер, устройство или очистка хранилища могут выглядеть как новый посетитель. По одному идентификатору нельзя достоверно определить человека. При заблокированном хранилище выбор может действовать только до перезагрузки страницы."],
+      ["Что собирается", "Просмотры страниц, прокрутка и время на кейсах, нажатия на контакты, резюме и соцсети. К ним добавляются случайный идентификатор браузера, тип устройства, браузер, источник перехода и UTM-метки. IP-адрес анонимизируется. Записей экрана, рекламных пикселей и данных, по которым тебя можно узнать по имени, нет."],
+      ["Где и сколько хранится", "Твой выбор хранится в браузере 180 дней. После согласия PostHog (облако в ЕС) сохраняет случайный идентификатор в cookie и localStorage на тот же срок, а события хранит 12 месяцев. Хостинг Vercel обрабатывает обычные технические запросы к сайту."],
+      ["Как отказаться", "Нажми «Настройки cookies» внизу страницы и выбери «Отказаться». Сбор остановится, идентификатор удалится из браузера. Уже собранные события удалю по запросу."],
     ],
-    contact: "По вопросам данных: ",
+    contact: "Вопросы о данных: ",
   },
   en: {
     back: "Back to portfolio", title: "Privacy & cookies", updated: "Updated 29 November 2026",
-    intro: "This is Anton Lopatin’s portfolio. Analytics helps me understand which work interests visitors and how easily they can get in touch. It starts only after you select Allow analytics.",
+    intro: "This is Anton Lopatin’s portfolio. Analytics shows me which cases people read and how easy it is to reach me. It runs only with your consent.",
     sections: [
-      ["What is collected after permission", "Page views, case-card impressions and selections, case scroll depth and time in the active tab, opening contacts and clicking Telegram, email, resume and social links. Events also include random browser and session identifiers, timestamps, device type, browser, OS, referral source and UTM campaign tags. Your IP address is processed for the network connection; IP anonymisation is enabled in this project."],
-      ["What is not enabled", "Screen recordings, automatic capture of every click, advertising pixels and identification by name or email are not used. The site cannot read your email or Telegram messages. Clicking a contact does not confirm a message was sent. URL fragments and query parameters other than UTM tags are removed from analytics URLs; all query parameters are removed from referrer URLs."],
-      ["Browser storage and duration", "Your choice is stored in localStorage as portfolio_analytics_consent for up to 180 days from your decision. After permission, PostHog stores a random identifier and session information in a ph_…_posthog cookie and localStorage. The cookie lasts up to 180 days. When consent expires, the next page load or periodic check stops analytics and clears its storage. Theme preferences and the owner’s test-traffic exclusions are stored separately and are not used for advertising tracking."],
-      ["Where events are stored", "Analytics events go to a PostHog Cloud project in the EU region. The project uses the standard 12-month event retention period, with deletion on the service’s cleanup schedule. Vercel hosting separately processes technical requests to serve the website; this choice controls PostHog analytics."],
-      ["Declining or changing your choice", "Open Cookie settings at the bottom of the page and select Decline analytics. Further collection stops, this project’s stored browser identifiers are removed, and the page reloads to shut down analytics. Actions before permission are not recorded retrospectively. Withdrawing consent does not automatically delete events already sent; contact me to request deletion. Allowing analytics again creates a new identifier."],
-      ["Limits of the statistics", "Reports describe only visitors who allow analytics. Another browser, device or cleared storage can appear as a new visitor. A browser identifier does not reliably identify a person. If browser storage is blocked, your choice may last only until the page reloads."],
+      ["What is collected", "Page views, scrolling and time on cases, and clicks on contacts, the resume and social links. Each event carries a random browser ID, device type, browser, referral source and UTM tags. IP addresses are anonymised. No screen recordings, ad pixels or anything that names you."],
+      ["Where it is kept and for how long", "Your choice stays in your browser for 180 days. After you allow analytics, PostHog (EU cloud) keeps a random ID in a cookie and localStorage for the same period and stores events for 12 months. Vercel hosting handles the usual technical requests to the site."],
+      ["How to decline", "Open Cookie settings at the bottom of the page and select Decline. Collection stops and the ID is removed from your browser. I'll delete events already collected on request."],
     ],
     contact: "Questions about data: ",
   },
