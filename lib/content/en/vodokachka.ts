@@ -3,29 +3,29 @@ import { CaseStudy } from "@/lib/types";
 export const vodokachka: CaseStudy = {
   slug: "vodokachka",
   title: "VODOKACHKA",
-  subtitle: "0 → 1: building a food ordering service for a bar",
+  subtitle: "Designed a QR food-ordering service for a 120-seat bar from scratch",
   coverImage: "/images/vodokachka/cover.png",
   coverWidth: 1040,
   coverHeight: 2072,
   coverPlain: true,
   coverSide: true,
   brief: {
-    problem: "At peak hours waiters couldn't keep up with orders: a guest waited 12 minutes just for the order to reach the system.",
+    problem: "At peak hours waiters couldn't keep up with orders: a guest waited 12 minutes for the order to reach the system.",
     did: "As the only designer, I measured the service, found the bottleneck, chose QR ordering with no app to install, and designed the service on top of iiko.",
-    result: "Time for an order to reach the system halved, and the average check per guest grew 30%.",
+    result: "Orders reached the system twice as fast, and the average check per guest grew 30%.",
   },
   sections: [
     { type: "chapter", title: "Context" },
     {
       type: "lead",
-      body: "Waiters couldn't keep up with orders during peak hours: a guest waited 12 minutes just for their order to enter the system, before food prep even started. I designed a self-ordering service for guests' phones that took order-taking off the waiters without touching the kitchen. It's been running in the bar since launch.",
+      body: "At peak hours waiters couldn't keep up, and a guest waited 12 minutes for the order to enter the system before the kitchen even saw it. I designed a service where guests order from their own phones. Waiters no longer take food orders, the kitchen works as before, and the bar has used the service since launch.",
     },
     {
       type: "list",
       heading: "Project details",
       items: [
         "Role: product designer, the only one on the project",
-        "Timeline: 4 months, development took 2 weeks by an external team from the banking partner",
+        "Timeline: 4 months, including 2 weeks of development by the banking partner's external team",
         "Technical scope: QR → web app, no install, integrated with iiko, payment on the bank's side",
         "Status: rolled out across the whole floor, still running today",
       ],
@@ -34,45 +34,45 @@ export const vodokachka: CaseStudy = {
       type: "text",
       heading: "Context",
       body: [
-        "Vodokachka is a 120-seat bar in Tyumen. On a regular evening it's 70–90 guests and 2–3 waiters; at a party, 200–250 guests share the same 120 seats with 5–6 waiters. At that ratio, \"getting to everyone\" is physically impossible. The bar drives 70% of revenue, so the solution had to be judged by operational metrics, not money.",
+        "Vodokachka is a 120-seat bar in Tyumen. A regular evening brings 70–90 guests and 2–3 waiters; a party brings 200–250 guests to the same seats with 5–6 waiters. At that load a waiter can't reach every table. Drinks bring in 70% of revenue, so I judged the result by operational metrics.",
       ],
     },
     {
       type: "text",
       heading: "The problem",
       body: [
-        "The client came in with a solution already framed: \"we need an online menu.\" That's a description of a solution, not a problem. Measurements showed the time from being seated to receiving a dish grew by 20–25 minutes at peak.",
+        "The client came with a ready answer: \"we need an online menu.\" I timed the floor first: at peak, guests got their food 20–25 minutes later than on a quiet night.",
       ],
     },
     { type: "chapter", title: "Research" },
     {
       type: "insight",
       label: "The diagnosis",
-      body: "The kitchen wasn't the bottleneck: it handled the volume fine. The delay accumulated at order-taking — waiters couldn't \"turn\" that many orders, and orders reached the kitchen in uneven batches instead of a steady stream. I found this out before I drew a single screen. If the kitchen had been the bottleneck, self-ordering would only have made things worse.",
+      body: "The kitchen kept up with the volume. The delay built up at order-taking: waiters couldn't \"turn\" that many orders and sent them to the kitchen in uneven batches. I found this before drawing the first screen. With the kitchen as the bottleneck, self-ordering would have made things worse.",
     },
     {
       type: "list",
       heading: "Scope and constraints",
       items: [
-        "Alcohol out of scope — the service covers 30% of revenue; guests still order drinks from a waiter",
-        "Development on the banking partner's side, 2 weeks — anything that didn't fit got cut from v1",
-        "The menu lives in iiko — prices, stop-list and availability update automatically",
-        "Web, not an app — a guest visits for one evening; an install would mean losing the audience",
+        "Alcohol stays out of scope: the service covers 30% of revenue, and guests order drinks from a waiter",
+        "The banking partner had 2 weeks to build it, so I cut from v1 whatever didn't fit",
+        "The menu comes from iiko, so prices, the stop-list and availability update on their own",
+        "Web instead of an app: a guest comes for one evening, and asking for an install would scare them off",
       ],
     },
     {
       type: "list",
       heading: "Three ways to take load off order-taking",
       items: [
-        "Hire more waiters — rejected: expensive year-round for load that only hits at peak",
-        "Route orders through floor managers — rejected: the bottleneck just changes its name",
-        "QR ordering from the guest's phone — chosen: throughput stops depending on headcount",
+        "Hire more waiters. Rejected: paying them year-round for a few peak nights costs too much",
+        "Route orders through floor managers. Rejected: the bottleneck moves to the managers",
+        "QR ordering from the guest's phone. Chosen: order volume no longer depends on headcount",
       ],
     },
     {
       type: "insight",
       label: "Hypothesis",
-      body: "If you remove the waiter from order-taking, the time to an order entering the system stops depending on headcount, and ordering becomes cheap enough, effort-wise, that guests order more than once an evening.",
+      body: "Take the waiter out of order-taking, and the time for an order to reach the system stops depending on headcount. Ordering also gets easy enough that guests order more than once an evening.",
     },
     { type: "chapter", title: "Decisions" },
     {
@@ -80,7 +80,7 @@ export const vodokachka: CaseStudy = {
       tone: "decision",
       heading: "Design",
       body: [
-        "A guest scans the QR code on the table, builds an order in the menu, pays on the bank's side. The waiter delivers the dish to the table it came from. I was competing with the waiter, not with other digital menus. The bar was \"no slower than raising a hand,\" with zero mandatory steps like registration.",
+        "A guest scans the QR code on the table, builds an order and pays on the bank's side. The waiter brings the dish to the table the order came from. I was competing with the waiter: ordering had to take no longer than raising a hand, so I dropped registration and every other mandatory step.",
       ],
     },
     {
@@ -101,38 +101,38 @@ export const vodokachka: CaseStudy = {
         {
           number: "01",
           title: "Large dish photography",
-          body: "A guest chooses food in the dark, in a loud room, often with limited attention: text doesn't get read well under those conditions. A photo removes the main barrier — uncertainty about what will show up.",
+          body: "A guest picks food in the dark in a loud room, where reading text is hard. A photo shows what will arrive, so they order with more confidence.",
         },
         {
           number: "02",
           title: "An accent color on the QR sticker",
-          body: "The entry point is a sticker on the table, not a screen. I contrasted it against the interior so it reads in low light.",
+          body: "Guests enter the service through a sticker on the table. I made it contrast with the interior so they can spot it in low light.",
         },
         {
           number: "03",
           title: "\"Add\" is pinned to the bottom",
-          body: "A guest holds the phone in one hand. The pinned button also kept the price visible while scrolling, so there was no need to scroll back and double-check.",
+          body: "A guest holds the phone in one hand and reaches the button with a thumb. The price on the button stays in view while scrolling, so there's no need to scroll back up.",
         },
         {
           number: "04",
           title: "Full and shortened menus",
-          body: "A shortened menu of appetizers rolled out during parties. It's an operational fix for kitchen flow, not an interface one.",
+          body: "At parties the bar switched on a short menu of appetizers to keep orders flowing evenly to the kitchen.",
         },
       ],
     },
     {
       type: "highlight",
       label: "Where this solution's boundary sits",
-      body: "There's no order status for the guest: the waiter delivered dishes right away, so the wait never exceeded a couple of minutes. At a 250-guest party that stops holding — a guest who's already paid is left with no signal. It's the first thing v2 needs to close.",
+      body: "I left out order status for guests: the waiter brought dishes within two or three minutes. At a 250-guest party that breaks, and a guest who has paid doesn't know what's happening. I'd add status first in v2.",
     },
     {
       type: "list",
       heading: "What v1 didn't cover",
       items: [
-        "Ordering alcohol — out of scope, only through a waiter",
-        "A guest on the dance floor — QR is tied to a table, and part of the crowd at a party never sits down",
-        "Splitting the bill — everyone orders and pays individually; a shared cart didn't fit into 2 weeks of development",
-        "Order status and a ready-time estimate — traded off against the deadline",
+        "Guests order alcohol only from a waiter",
+        "A guest on the dance floor: the QR code belongs to a table, and part of a party crowd never sits down",
+        "Splitting the bill: everyone orders and pays alone, because a shared cart didn't fit into 2 weeks of development",
+        "Order status and a ready-time estimate: I gave them up to hit the deadline",
       ],
     },
     {
@@ -140,7 +140,7 @@ export const vodokachka: CaseStudy = {
       tone: "decision",
       heading: "Design system",
       body: [
-        "Development was handled by an external team with no daily contact. I built a UI kit on atomic-design principles: around 50 components, tokens, a type scale on the Navigo typeface.",
+        "An external team built the service, and I didn't talk to them daily. For them I built a UI kit on atomic design: around 50 components, tokens and a type scale in Navigo.",
       ],
     },
     {
@@ -158,21 +158,21 @@ export const vodokachka: CaseStudy = {
       type: "text",
       heading: "Testing",
       body: [
-        "I built an interactive prototype to demo to management. It doubled as usability-test material inside the holding company — around 1,000 staff. The dish card had no composition or weight: without a waiter to explain that verbally, guests couldn't commit to an order. I added both to the card.",
+        "I built an interactive prototype for management, and we used it for a usability test inside the holding company, which has around 1,000 staff. The dish card lacked ingredients and weight: a waiter used to mention them, and without one guests hesitated. I added both to the card.",
       ],
     },
     {
       type: "text",
       heading: "Launch",
       body: [
-        "We launched across the whole floor at once. The first weeks' real problem came from weekdays, not parties: older guests couldn't manage self-ordering, and waiters stepped in to take orders in person. For the 20–35 target audience, the scenario worked. A pilot on part of the floor would have surfaced that signal earlier.",
+        "We launched across the whole floor at once. Trouble in the first weeks came on weekday evenings: older guests couldn't order on their own, and waiters took their orders in person. Guests aged 20–35 used it fine. A pilot on part of the floor would have shown this sooner.",
       ],
     },
     {
       type: "text",
       heading: "Results",
       body: [
-        "Some metrics are instrumented (iiko), some are manual floor observations.",
+        "I took some metrics from iiko and timed others on the floor by hand.",
       ],
     },
     {
@@ -191,17 +191,17 @@ export const vodokachka: CaseStudy = {
         [
           "Time to order entering the system: 12 → 6 min",
           "Manual floor timing",
-          "Order of magnitude is trustworthy, precision isn't",
+          "Trust the order of magnitude, not the exact figures",
         ],
         [
           "Average check: ₽2,000 → ₽2,600",
           "iiko reports, month to month",
-          "No control group — seasonality and novelty effects aren't ruled out",
+          "No control group, so seasonality and novelty effects remain possible",
         ],
         [
           "Orders per guest per evening: 1–2 → 2–3",
           "iiko reports",
-          "Explains the mechanism behind the higher check, not a standalone result",
+          "Explains where the higher check came from",
         ],
       ],
     },
@@ -209,17 +209,17 @@ export const vodokachka: CaseStudy = {
       type: "list",
       heading: "The cost of the solution",
       items: [
-        "Waiter tips — the order bypasses the waiter, and with it goes the occasion to tip",
-        "The venue's story — a waiter used to tell it while taking the order; self-ordering removed that contact",
-        "Older guests — the service became a barrier for them; floor staff compensated manually",
+        "Waiter tips: the order skips the waiter, so guests have fewer reasons to tip",
+        "The venue's story: a waiter used to tell it while taking the order, and that conversation is gone",
+        "Older guests: the service got in their way, and waiters took their orders themselves",
       ],
     },
     {
       type: "list",
       heading: "What I'd design differently",
       items: [
-        "Order status for parties — the bigger the floor, the more expensive silence after payment gets",
-        "Modifiers and upselling in the card — the higher check came from order frequency, not an interface mechanic that didn't exist",
+        "Order status for parties: the bigger the crowd, the more anxious a guest gets waiting after payment with no news",
+        "Modifiers and upselling in the card: guests ordered more often, which raised the check, and the interface had no upsell mechanic",
       ],
     },
   ],

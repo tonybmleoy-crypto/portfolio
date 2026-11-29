@@ -4,14 +4,14 @@ export const fintrack: CaseStudy = {
   slug: "fintrack",
   title: "Redesigning the key screens of the FinTrack app",
   subtitle:
-    "I was asked to run research, test the interfaces, and propose improvements. It ended up as a full redesign of the key screens.",
+    "The team asked me to run research, test the interfaces and propose improvements. I went further and redesigned the key screens.",
   coverImage: "/images/fintrack/hero-promo.gif",
   coverWidth: 1005,
   coverHeight: 2037,
   coverPlain: true,
   coverSide: true,
   brief: {
-    problem: "The budget tracker's first screens were built from a hunch: an overloaded dashboard, no main action, numbers without context. It had to be shown to investors.",
+    problem: "The team built the budget tracker's first screens on a hunch: an overloaded dashboard, no main action, numbers without context. The startup was about to show it to investors.",
     did: "I ran 8 in-depth interviews and a competitor benchmark, redesigned the home, statistics and savings-goal screens, and added logging an expense from the lock screen.",
     result: "In the follow-up test, key tasks got 40% faster and 85% of participants added an expense without trouble.",
   },
@@ -19,38 +19,38 @@ export const fintrack: CaseStudy = {
     { type: "chapter", title: "Context" },
     {
       type: "lead",
-      body: "A startup was building a fintech app for personal budgeting. By the time I joined, the first screens already existed, put together quickly, without research, straight from an idea. The team felt something was off but couldn't pinpoint what.",
+      body: "A startup was building a personal budgeting app. When I joined, the team had already put together the first screens fast and without research. They felt something was off and couldn't name it.",
     },
     {
       type: "list",
       heading: "My role in the project",
-      intro: "I worked as the product designer, responsible for:",
+      intro: "I was the product designer and owned five things:",
       items: [
-        "Auditing the existing screens: identifying problems (information overload, unclear user scenarios).",
-        "Competitive analysis: studying successful solutions in other fintech apps.",
-        "UX design: designing the optimal user path.",
-        "UI design: creating the visual style and key screens for pitches and testing.",
-        "Usability testing: running scenario-based tests with target-audience representatives.",
+        "Auditing the existing screens for overload and unclear scenarios.",
+        "Competitive analysis: what worked in other fintech apps.",
+        "UX design: the user's path through the app.",
+        "UI design: the visual style and key screens for pitches and tests.",
+        "Usability testing: scenario tests with people from the target audience.",
       ],
     },
     {
       type: "list",
       heading: "Framing the task",
       items: [
-        "Create a clear, modern interface that could be shown to investors.",
-        "Establish a basic UX flow (how a user moves through the app and completes key tasks).",
-        "Improve clarity and appeal compared to competitors.",
-        "Validate hypotheses through UX testing and improve before launch.",
+        "Build a clear interface the team could show investors.",
+        "Set up a basic UX flow: how a user moves through the app and completes key tasks.",
+        "Make the app clearer and more appealing than competitors.",
+        "Test hypotheses with users and fix what failed before launch.",
         "Prepare the product for the first usability tests with potential users.",
-        "Give the team a foundation for further development and fundraising.",
+        "Give the team a base for development and fundraising.",
       ],
     },
     {
       type: "text",
       heading: "Problems I ran into at the start",
       body: [
-        "The product had no analytics → I had to rely only on UX tests and interviews.",
-        "Time constraints → progress had to be shown to investors quickly.",
+        "The product had no analytics, so I relied on UX tests and interviews.",
+        "Time was short: the team had to show investors progress soon.",
       ],
     },
     { type: "chapter", title: "Research" },
@@ -58,7 +58,7 @@ export const fintrack: CaseStudy = {
       type: "text",
       heading: "Research and getting started",
       body: [
-        "I started by auditing the existing prototype. I walked through every key scenario as a user and logged the problems before talking to anyone. That way I wouldn't project my own assumptions onto the interviews.",
+        "I started with the prototype. I walked through the key scenarios as a user and logged problems before the interviews, so I wouldn't steer the conversations toward my own guesses.",
       ],
     },
     {
@@ -78,17 +78,17 @@ export const fintrack: CaseStudy = {
         {
           number: "01",
           title: "No primary CTA",
-          body: "Landing on the home screen, it's unclear what to do. The add-expense button is hidden in the bottom navigation, with no emphasis.",
+          body: "You land on the home screen and don't know what to do. The add-expense button hides in the bottom navigation with no emphasis.",
         },
         {
           number: "02",
           title: "Overloaded dashboard",
-          body: "8+ metrics on one screen with no prioritization: balance, expenses, income, goals, history. The eye doesn't know where to look.",
+          body: "One screen holds 8+ metrics with no priority: balance, expenses, income, goals, history. You don't know where to look.",
         },
         {
           number: "03",
           title: "Numbers without context",
-          body: "The numbers are there, but it's unclear whether they're good or bad. Is a ₽47,000 balance normal, or time to cut back?",
+          body: "You see a ₽47,000 balance and can't tell whether you're fine or should cut back.",
         },
       ],
     },
@@ -96,7 +96,7 @@ export const fintrack: CaseStudy = {
       type: "text",
       heading: "User interviews",
       body: [
-        "I ran 8 in-depth interviews through Pathway. Participants were people aged 24–36 who had either already tried budgeting or wanted to start. Interviews lasted 40–50 minutes; I deliberately didn't show the interface for the first 20 minutes — first I listened to their experience and habits.",
+        "I ran 8 in-depth interviews through Pathway with people aged 24–36 who had tried budgeting or wanted to start. Each took 40–50 minutes. For the first 20 I kept the interface hidden and listened to their experience and habits.",
       ],
     },
     {
@@ -104,9 +104,9 @@ export const fintrack: CaseStudy = {
       tone: "research",
       heading: "Key insights from the interviews",
       body: [
-        "What people want is to stop worrying about money, not to \"keep a budget\" for its own sake.",
-        "The entry barrier kills the habit. More than half the participants said they'd abandoned finance apps specifically because of friction at the start: a complicated onboarding, mandatory categories, unclear actions. The first experience was so heavy that they never reached the product's actual value.",
-        "Context matters more than precision. Participants wanted to understand the trend, not the exact amount down to the last ruble. \"Spending more than usual\" or \"within budget\" mattered more than \"₽47,382.\"",
+        "People want to stop worrying about money. Keeping a budget for its own sake bores them.",
+        "More than half the participants had dropped finance apps over a hard start: long onboarding and mandatory categories. They quit before the app did anything for them.",
+        "Participants wanted the trend over the exact amount. \"Spending more than usual\" or \"within budget\" told them more than \"₽47,382.\"",
       ],
     },
     {
@@ -127,8 +127,8 @@ export const fintrack: CaseStudy = {
     {
       type: "text",
       body: [
-        "I built user flows and immediately defined metrics for prototype testing: time to first expense (TTFE), number of steps, visibility of action buttons, and a subjective rating of ease and appeal.",
-        "In parallel, I benchmarked competitors (ZenMoney, Monetal, CoinKeeper) and pulled out the patterns that worked: an explicit primary CTA, \"quick add,\" limiting the dashboard to 2–3 key metrics, and goal progress shown as simple indicators.",
+        "I built user flows and picked the prototype-test metrics up front: time to first expense (TTFE), number of steps, button visibility, and participants' own rating of ease.",
+        "In parallel I benchmarked ZenMoney, Monetal and CoinKeeper and noted the patterns that worked for them: one clear main button, quick add, 2–3 metrics on the dashboard, and goal progress as an indicator.",
       ],
     },
     {
@@ -149,9 +149,9 @@ export const fintrack: CaseStudy = {
       type: "text",
       tone: "decision",
       body: [
-        "On the \"Statistics\" screen, the header and the \"Expenses\" filter set the context right away, and I put the key amount front and center so people read the data faster.",
-        "The \"Top categories\" cards pair an icon with an amount so categories are easy to compare at a glance.",
-        "The home screen answers one question: how much money is there right now. A large balance in the center gives that answer in a second, with no extra navigation.",
+        "On the \"Statistics\" screen, the header and the \"Expenses\" filter set the context, and I put the key amount in the center so you read it first.",
+        "The \"Top categories\" cards put an icon next to each amount, so you compare categories at a glance.",
+        "The home screen answers one question: how much money you have right now. A large balance in the center answers it in a second.",
       ],
     },
     {
@@ -165,8 +165,8 @@ export const fintrack: CaseStudy = {
       type: "text",
       tone: "decision",
       body: [
-        "The recent-transactions list closes the loop: people can quickly check that everything recorded correctly.",
-        "The quick-actions block surfaces the most frequent scenarios, so the path to the action people need most is shorter, especially if they use the app every day.",
+        "The recent-transactions list lets you check that everything was recorded right.",
+        "I moved the most frequent scenarios into a quick-actions block. Daily users save the most steps there.",
       ],
     },
     {
@@ -179,14 +179,14 @@ export const fintrack: CaseStudy = {
     {
       type: "insight",
       label: "Insight",
-      body: "From the interviews: people lost motivation to save because they couldn't see progress — the number on the account grew, but there was no sense of movement toward a goal.",
+      body: "In the interviews, people said they gave up saving: the number on the account grew, yet they didn't feel any closer to the goal.",
     },
     {
       type: "text",
       tone: "decision",
       body: [
-        "A progress bar runs on the Zeigarnik effect: an unfinished action pulls you to finish it. The amount next to the bar adds specifics.",
-        "In testing, participants who saw the progress bar called their goal \"actually achievable\" twice as often as those who only saw a number.",
+        "The progress bar leans on the Zeigarnik effect: you want to finish what you've started. The amount next to it shows how much is left.",
+        "In testing, participants with the progress bar called their goal \"achievable\" twice as often as those who only saw a number.",
       ],
     },
     {
@@ -194,9 +194,9 @@ export const fintrack: CaseStudy = {
       tone: "decision",
       heading: "Lock screen",
       body: [
-        "The lock screen is the one point where the phone is already in your hand but you haven't left for another app yet. The flow is deliberately stripped down to a minimum: a description field, a category list, and autosave with a loader.",
-        "Undo in the toast solves the fear of an accidental entry — users can undo within 3–4 seconds.",
-        "In testing, this flow cut \"forgotten\" expenses from 4–5 a week down to 1–2.",
+        "On the lock screen the phone is already in your hand and you haven't opened another app yet. I kept the flow to a minimum: a description field, a category list, and autosave with a loader.",
+        "An undo button in the toast removes the fear of a wrong entry: you have 3–4 seconds to change your mind.",
+        "In testing, participants with this flow forgot to log 1–2 expenses a week instead of 4–5.",
       ],
     },
     {
@@ -232,8 +232,8 @@ export const fintrack: CaseStudy = {
       type: "text",
       heading: "Testing",
       body: [
-        "After the redesign, I ran the same tests again. 85% of users completed \"add expense\" without difficulty, 90% called the interface visually cleaner and easier to read.",
-        "The average time to complete key scenarios dropped 40%. Analytics-screen usage grew 75%: people started checking it more often, not just when something looked wrong.",
+        "After the redesign I reran the same scenarios. 85% of participants added an expense without trouble, and 90% called the interface cleaner and clearer.",
+        "Participants finished key scenarios 40% faster on average. They opened the analytics screen 75% more often, including when their money was fine.",
       ],
     },
     {
@@ -250,7 +250,7 @@ export const fintrack: CaseStudy = {
       heading: "What I'd do next",
       body: [
         "The concept is ready to pitch and for first-round testing.",
-        "If the project continued, the next priority would be onboarding — the one critical flow we never tested. Activation rate (first expense within 24h) is the main untested hypothesis.",
+        "Next I'd take on onboarding, the critical flow we never tested. The main open hypothesis is about activation rate: a first expense within 24 hours.",
       ],
     },
     {
@@ -264,12 +264,12 @@ export const fintrack: CaseStudy = {
         {
           number: "2",
           title: "Onboarding sprint",
-          body: "A/B test copy tone and step order. Goal: first expense within ≤24h of install.",
+          body: "A/B test copy tone and step order. Goal: a first expense within 24 hours of install.",
         },
         {
           number: "3",
           title: "Smart categorization sprint",
-          body: "Auto-detect categories from the description — reduces friction on regular expense entry.",
+          body: "The app picks a category from the description, so logging expenses every day takes less effort.",
         },
         {
           number: "4",

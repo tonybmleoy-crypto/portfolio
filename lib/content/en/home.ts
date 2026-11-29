@@ -3,7 +3,7 @@ import { HomeContent } from "@/lib/types";
 export const home: HomeContent = {
   name: "Anton Lopatin",
   role: "Senior Product Designer",
-  bio: "4 years in fintech and e-commerce, currently Team Lead UX/UI at Rentag. I design digital products from user research to launch and tie UX decisions to business metrics.",
+  bio: "4+ years in fintech and e-commerce, now Team Lead UX/UI at MPGO. I take products from user research to launch and check UX decisions against business metrics.",
   ctaLabel: "Let's talk?",
   products: {
     label: "My products",
@@ -94,7 +94,7 @@ export const home: HomeContent = {
       coverPosition: "50% 50%",
       title: "VODOKACHKA",
       tag: "Foodtech",
-      description: "0 → 1: building a food ordering service for a bar",
+      description: "Designed a QR food-ordering service for a 120-seat bar from scratch",
       image: "/images/home/vodokachka-card.png",
       category: "product",
       available: true,
@@ -104,10 +104,10 @@ export const home: HomeContent = {
   about: {
     heading: "About me",
     bio: [
-      "I've been working in product design for over three years, mostly with fintech, investment, and various digital services. It matters to me that an interface actually helps users and solves real business problems. I always lean on research and analytics in my work.",
-      "Besides design, music takes up a big part of my life. I've been playing guitar for more than eleven years: performed on stage, taught lessons, and now I'm building my own music project. Music taught me discipline, how to work with an audience, and how to fit creative ideas into a clear structure.",
-      "Another thing I'm into is Japanese cars. I like understanding how the mechanics work and doing the wrenching myself. Right now I'm restoring and upgrading my beat-up old Toyota. What interests me in that process is the engineering — how a working system comes together out of individual parts.",
-      "I think good design, music, and engineering have a lot in common. All three need attention to detail, an understanding of people, and a drive to make complicated things simple and usable.",
+      "I've worked in product design for over four years, mostly in fintech, investment and digital services. An interface has to help the user and do its job for the business, so I check my decisions with research and analytics.",
+      "Music is the other half of my life. I've played guitar for more than eleven years: I've performed on stage, taught, and now I run my own music project. Music taught me discipline and how to fit a creative idea into a clear structure.",
+      "I'm also into Japanese cars and do the wrenching myself. I'm restoring and upgrading my beat-up old Toyota right now. I like digging into the engineering and seeing separate parts come together into a working system.",
+      "Design, music and engineering have a lot in common. Each asks you to sweat the details and keep in mind the people you're making the thing for.",
     ],
     contactHeading: "Get in touch",
   },

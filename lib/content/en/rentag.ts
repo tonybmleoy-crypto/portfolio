@@ -2,16 +2,16 @@ import { CaseStudy } from "@/lib/types";
 
 export const rentag: CaseStudy = {
   slug: "rentag",
-  title: "Rentag — A safe deal for the construction market",
+  title: "Rentag: a safe deal for the construction market",
   subtitle:
-    "How staged escrow and living deal terms protect both sides of a B2B marketplace",
+    "How I protected both sides of a B2B marketplace with staged escrow and deal terms they can change as work goes on",
   coverImage: "/images/rentag/cover.png",
   coverWidth: 1400,
   coverHeight: 1129,
   brief: {
     problem: "Clients and contractors found each other on the platform but left for messengers to agree on payment: the platform had no way to protect the money.",
     did: "I read about 200 chat threads and competitor reviews, then designed a safe deal: staged escrow, deal terms that change as the work goes, and neutral arbitration.",
-    result: "Over 40% of safe deals are multi-stage, over 55% reach the archive, and fewer than 10% end in a dispute.",
+    result: "Users split over 40% of safe deals into stages and see over 55% through to the archive. Fewer than 10% end in a dispute.",
   },
   sections: [
     { type: "chapter", title: "Context" },
@@ -19,9 +19,9 @@ export const rentag: CaseStudy = {
       type: "text",
       heading: "About the project",
       body: [
-        "Rentag is a B2B marketplace for the construction market. Clients and contractors found each other on the platform, then moved to messengers to negotiate. The reason: there was no tool that guaranteed either side would follow through on their obligations.",
+        "Rentag is a B2B marketplace for construction. Clients and contractors found each other on the platform, then moved to messengers to negotiate, because neither side could be sure the other would keep its word.",
         {
-          text: "The PM brought me a support-ticket export and one observation: users would start a conversation on Rentag, then vanish. No completed projects, no repeat visits. The retention curve dropped off on day 7.",
+          text: "The PM brought me a support-ticket export and one observation: users started a conversation on Rentag, then vanished. They finished no projects and didn't come back, and the retention curve dropped off on day 7.",
           muted: true,
         },
       ],
@@ -30,15 +30,15 @@ export const rentag: CaseStudy = {
       type: "text",
       heading: "The problem",
       body: [
-        "The platform worked like a \"classifieds board\" — users found each other inside the product, then left to negotiate in messengers. The main reason: no tool for handling users' money.",
+        "The platform worked like a classifieds board: users found each other inside the product, then left to negotiate in messengers. Money went around Rentag because the platform couldn't hold or protect it.",
       ],
     },
     {
       type: "text",
       heading: "The core task",
       body: [
-        "The task was to design a secure deal flow that accounted for the realities of the construction market.",
-        "The main challenge was doing this for a market where contracts run into tens of millions of rubles, and a client physically can't freeze the entire sum at once.",
+        "I had to design a secure deal that fit how construction works.",
+        "Contracts run into tens of millions of rubles, and a client can't freeze the whole sum at once.",
       ],
     },
     { type: "chapter", title: "Research" },
@@ -46,9 +46,9 @@ export const rentag: CaseStudy = {
       type: "text",
       heading: "Discovery",
       body: [
-        "The first step was understanding at which point in the flow users make financial decisions. I read around 200 message threads from the last 90 days — not a formal audit, just an attempt to see where conversations stalled. Two patterns held up consistently:",
-        "— In roughly a third of threads, the payment question blocked the conversation within the first two or three messages.",
-        "— Threads that went quiet almost always broke off on an unanswered question about money.",
+        "I started by looking for the moment users make financial decisions. I read around 200 message threads from the last 90 days and marked where each conversation stalled. Two patterns held up:",
+        "In about a third of threads, the payment question blocked the conversation within the first two or three messages.",
+        "Threads that went quiet almost always broke off on a question about money nobody answered.",
       ],
     },
     {
@@ -60,7 +60,7 @@ export const rentag: CaseStudy = {
       type: "text",
       heading: "Competitor anti-patterns",
       body: [
-        "Studying user reviews of YouDo and FL.ru surfaced a key insight for designing arbitration:",
+        "Reviews of YouDo and FL.ru gave me the main requirement for arbitration:",
       ],
     },
     {
@@ -100,7 +100,7 @@ export const rentag: CaseStudy = {
         [
           "Client",
           "Losing the prepayment",
-          "Control over payout + protection from accidental release",
+          "Control over payout and protection from accidental release",
         ],
         [
           "Both",
@@ -114,7 +114,7 @@ export const rentag: CaseStudy = {
       tone: "decision",
       heading: "A staged deal instead of a single freeze",
       body: [
-        "After breaking down the four main staged-payment models — from Upwork to construction ERPs — I realized rigid milestones wouldn't work: on a construction site, stages are fuzzy, scope shifts mid-project, and timelines move because of weather and deliveries.",
+        "I broke down four staged-payment models, from Upwork to construction ERPs. Rigid milestones don't fit a building site: stages blur, scope shifts mid-project, and weather and deliveries move the dates.",
       ],
     },
     {
@@ -131,7 +131,7 @@ export const rentag: CaseStudy = {
     },
     {
       type: "highlight",
-      body: "Underneath sits a full state model — without it the interface would look simple but break on the first edge case.",
+      body: "A state model sits underneath. Without it the screen would look simple and break on the first edge case.",
     },
     {
       type: "table",
@@ -142,7 +142,7 @@ export const rentag: CaseStudy = {
         ["Active", "Contractor is working", "Payout unavailable"],
         ["Under review", "Client: approve / send to revision", "—"],
         ["In revision", "Contractor re-uploads", "Auto-payout timer resets"],
-        ["Paid", "—", "Every action is irreversible"],
+        ["Paid", "—", "Actions are irreversible"],
       ],
     },
     {
@@ -156,9 +156,9 @@ export const rentag: CaseStudy = {
       tone: "decision",
       heading: "Living terms",
       body: [
-        "Scope on a construction site changes after the deal starts — that's the norm, not the exception. Rigid deal terms would break the moment scope shifted. The solution: a revision mechanism that lets both sides renegotiate terms without losing protection.",
-        "I proposed a dynamic-deal model: the deal is created with initial terms, but those terms can be renegotiated mid-flight through a Pending Revision mechanism. Either side can propose changes, and both must explicitly accept them. This keeps escrow protection intact while staying fully flexible.",
-        "Paid stages can't be changed — that's irreversible. Stages with already-frozen funds are locked against edits.",
+        "Scope on a building site changes after the deal starts. Rigid terms would break the first time it did, so I added revisions: both sides renegotiate the terms and keep their protection.",
+        "I proposed a dynamic deal. The sides create it with initial terms and change them along the way through Pending Revision. Either side can propose a change, both have to accept it, and the money stays in escrow the whole time.",
+        "Nobody can edit a paid stage or a stage with frozen funds.",
       ],
     },
     {
@@ -178,14 +178,14 @@ export const rentag: CaseStudy = {
       tone: "decision",
       heading: "Revision vs. arbitration",
       body: [
-        "Two different scenarios needed to be split apart. Revision is a technical error in the document; arbitration is a dispute about work quality or a breach of terms.",
-        "A closed list is a defense against abuse. Without it, a client could use \"revision\" to stall a payout for reasons unrelated to the document itself.",
+        "I split two scenarios. A client asks for a revision over a technical error in a document and opens arbitration over work quality or a breach of terms.",
+        "The closed list of reasons stops a client from stalling a payout with a \"revision\" when the document is fine.",
       ],
     },
     {
       type: "insight",
       label: "From client interviews",
-      body: "Customer development interviews with clients showed they already drew this distinction intuitively. The closed list of revision reasons is built directly on that distinction — how users themselves separate the two situations.",
+      body: "In customer interviews, clients already told these two problems apart. I built the closed list of revision reasons on their split.",
     },
     {
       type: "image",
@@ -198,7 +198,7 @@ export const rentag: CaseStudy = {
       type: "text",
       heading: "The outcome",
       body: [
-        "This is the platform's first version of a secure deal — before it, there was no transaction-protection tool at all. A dynamic deal: any number of stages, living terms via Pending Revision, and a clear split between technical revisions and substantive disputes.",
+        "I designed the platform's first secure deal; before it, Rentag didn't protect transactions. A deal takes any number of stages, the sides change terms through Pending Revision, and document revisions stay separate from disputes over the work.",
       ],
     },
     {

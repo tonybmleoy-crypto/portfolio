@@ -51,8 +51,8 @@
       "timeline": "2025",
       "users": "",
       "description": {
-        "ru": "0 → 1: разработка сервиса для заказа еды в баре",
-        "en": "0 → 1: building a food ordering service for a bar"
+        "ru": "Спроектировал с нуля сервис заказа еды по QR для бара на 120 мест",
+        "en": "Designed a QR food-ordering service for a 120-seat bar from scratch"
       }
     }
   },
@@ -66,34 +66,34 @@
       "coverWidth": 1005,
       "coverHeight": 2037,
       "subtitle": {
-        "ru": "Я получил задачу провести ресерч, протестировать интерфейсы и предложить улучшения. В итоге я сделал полный редизайн ключевых экранов.",
-        "en": "I was asked to run research, test the interfaces, and propose improvements. It ended up as a full redesign of the key screens."
+        "ru": "Меня позвали провести ресерч, протестировать интерфейсы и предложить улучшения. Я пошёл дальше и переделал ключевые экраны целиком.",
+        "en": "The team asked me to run research, test the interfaces and propose improvements. I went further and redesigned the key screens."
       }
     },
     "rentag": {
       "title": {
-        "ru": "Rentag — Безопасная сделка для строительного рынка",
-        "en": "Rentag — A safe deal for the construction market"
+        "ru": "Rentag: безопасная сделка для строительного рынка",
+        "en": "Rentag: a safe deal for the construction market"
       },
       "coverImage": "/images/rentag/cover.png",
       "coverWidth": 1400,
       "coverHeight": 1129,
       "subtitle": {
-        "ru": "Как поэтапная заморозка и живые условия сделки защищают обе стороны B2B-маркетплейса",
-        "en": "How staged escrow and living deal terms protect both sides of a B2B marketplace"
+        "ru": "Как я защитил обе стороны B2B-маркетплейса поэтапной заморозкой денег и условиями, которые можно менять по ходу работ",
+        "en": "How I protected both sides of a B2B marketplace with staged escrow and deal terms they can change as work goes on"
       }
     },
     "7pr": {
       "title": {
-        "ru": "Создание ключевых флоу и поддержка дизайн-системы в 7 PRUDOV DEV",
-        "en": "Building key flows and maintaining the design system at 7 PRUDOV DEV"
+        "ru": "Путь инвестора и дизайн-система для 7 PRUDOV DEV",
+        "en": "The investor journey and design system at 7 PRUDOV DEV"
       },
       "coverImage": "/images/7pr/hero-v3.png",
       "coverWidth": 3840,
       "coverHeight": 2266,
       "subtitle": {
-        "ru": "7 прудов инвестиции — инвестиционная компания, которая давала пользователям возможность регистрироваться, выбирать объекты недвижимости, инвестировать в них и отслеживать свой портфель через дашборд.",
-        "en": "7 Prudov Investments is an investment company that let users register, browse real-estate assets, invest in them, and track their portfolio through a dashboard."
+        "ru": "На платформе «7 прудов инвестиции» пользователи регистрировались, выбирали объекты недвижимости, вкладывали в них деньги и следили за портфелем через дашборд.",
+        "en": "On the 7 Prudov Investments platform, users signed up, picked real-estate assets, invested in them and tracked their portfolio on a dashboard."
       }
     },
     "vodokachka": {
@@ -105,8 +105,8 @@
       "coverWidth": 1040,
       "coverHeight": 2072,
       "subtitle": {
-        "ru": "0 → 1: разработка сервиса для заказа еды в баре",
-        "en": "0 → 1: building a food ordering service for a bar"
+        "ru": "Спроектировал с нуля сервис заказа еды по QR для бара на 120 мест",
+        "en": "Designed a QR food-ordering service for a 120-seat bar from scratch"
       }
     },
     "linky": {
@@ -132,12 +132,12 @@
   ],
   "home": {
     "bio": {
-      "ru": "4 года в финтехе и e-commerce, сейчас — Team Lead UX/UI в MPGO. Проектирую цифровые продукты от исследования пользовательских проблем до запуска и связываю UX-решения с бизнес-метриками.",
-      "en": "4 years in fintech and e-commerce, currently Team Lead UX/UI at MPGO. I design digital products from user research to launch and tie UX decisions to business metrics."
+      "ru": "4+ года в финтехе и e-commerce, сейчас Team Lead UX/UI в MPGO. Веду продукт от исследования проблем пользователей до запуска и проверяю UX-решения бизнес-метриками.",
+      "en": "4+ years in fintech and e-commerce, now Team Lead UX/UI at MPGO. I take products from user research to launch and check UX decisions against business metrics."
     },
     "aboutBio": {
-      "ru": "Я занимаюсь продуктовым дизайном больше трёх лет, в основном работал с финтехом, инвестициями и разными цифровыми сервисами. Мне важно, чтобы интерфейс реально помогал пользователям и решал задачи бизнеса. Поэтому в работе я всегда опираюсь на исследования и аналитику.\n\nКроме дизайна, большую часть моей жизни занимает музыка. Я играю на гитаре уже более одиннадцать лет: выступал на сцене, преподавал, а сейчас развиваю свой музыкальный проект. Музыка научила меня дисциплине, умению работать с аудиторией и помогать творческим идеям укладываться в чёткую структуру.\n\nЕщё одно моё увлечение — японские автомобили. Мне нравится разбираться в том, как устроена техника, и заниматься машинами самостоятельно. Сейчас я восстанавливаю и дорабатываю свою некро-тойоту. В этом процессе мне интересны инженерные решения и то, как из отдельных деталей собирается работающая система.\n\nМне кажется, что у хорошего дизайна, музыки и инженерии много общего. Везде нужно внимание к мелочам, понимание людей и желание сделать сложные вещи простыми и удобными.",
-      "en": "I've been working in product design for over three years, mostly with fintech, investment, and various digital services. It matters to me that an interface actually helps users and solves real business problems. I always lean on research and analytics in my work.\n\nBesides design, music takes up a big part of my life. I've been playing guitar for more than eleven years: performed on stage, taught lessons, and now I'm building my own music project. Music taught me discipline, how to work with an audience, and how to fit creative ideas into a clear structure.\n\nAnother thing I'm into is Japanese cars. I like understanding how the mechanics work and doing the wrenching myself. Right now I'm restoring and upgrading my beat-up old Toyota. What interests me in that process is the engineering — how a working system comes together out of individual parts.\n\nI think good design, music, and engineering have a lot in common. All three need attention to detail, an understanding of people, and a drive to make complicated things simple and usable."
+      "ru": "Занимаюсь продуктовым дизайном больше четырёх лет, в основном в финтехе, инвестициях и цифровых сервисах. Интерфейс должен помогать пользователю и закрывать задачу бизнеса, поэтому свои решения я проверяю исследованиями и аналитикой.\n\nВторую половину моей жизни занимает музыка. Я играю на гитаре больше одиннадцати лет: выступал на сцене, преподавал, сейчас веду свой музыкальный проект. Музыка приучила меня к дисциплине и научила укладывать творческую идею в чёткую структуру.\n\nЕщё я увлекаюсь японскими машинами и чиню их сам. Сейчас восстанавливаю и дорабатываю свою некро-тойоту. Мне нравится разбираться в инженерных решениях и смотреть, как из отдельных деталей получается работающая система.\n\nУ дизайна, музыки и инженерии много общего. В каждой нужно разбираться в мелочах и помнить о людях, для которых ты делаешь вещь.",
+      "en": "I've worked in product design for over four years, mostly in fintech, investment and digital services. An interface has to help the user and do its job for the business, so I check my decisions with research and analytics.\n\nMusic is the other half of my life. I've played guitar for more than eleven years: I've performed on stage, taught, and now I run my own music project. Music taught me discipline and how to fit a creative idea into a clear structure.\n\nI'm also into Japanese cars and do the wrenching myself. I'm restoring and upgrading my beat-up old Toyota right now. I like digging into the engineering and seeing separate parts come together into a working system.\n\nDesign, music and engineering have a lot in common. Each asks you to sweat the details and keep in mind the people you're making the thing for."
     },
     "products": {
       "label": {
