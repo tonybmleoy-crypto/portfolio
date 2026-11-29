@@ -4,10 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { openContact } from "@/lib/contact";
 
-/** Shown once this share of the page has been scrolled. */
+/** Shown, with "Обсудим?" in it, once this share of the page has been scrolled. */
 const SHOW_AT = 0.15;
-/** "Обсудим?" joins the bar from this share on: the reader has reached the end. */
-const CTA_AT = 0.9;
 
 /* Icons exported from Figma (987:1514): "home" and "chevron-up", 24px, filled. */
 function HomeIcon() {
@@ -36,8 +34,9 @@ const roundButton =
 
 /**
  * Floating bar of a case page (Figma 987:1514). It appears after the first
- * 15% of the page with Home and Up; near the end "Обсудим?" slides in between
- * them. Its outline fills with the accent colour as the page is read.
+ * 15% of the page with Home, "Обсудим?" and Up: a reader who scans the case
+ * should not have to reach the end to find a way to get in touch. Its outline
+ * fills with the accent colour as the page is read.
  *
  * The bar sits over the content column (same grid as the page), so it never
  * covers the case card or the contents on the left.
@@ -67,8 +66,8 @@ export function CaseNavBar({ homeHref, labels }: { homeHref: string; labels: { h
     };
   }, []);
 
-  // The outline is an SVG rect drawn to the bar's real size, which changes
-  // while "Обсудим?" slides in.
+  // The outline is an SVG rect drawn to the bar's real size (the CTA label
+  // differs in width between languages).
   useEffect(() => {
     const bar = barRef.current;
     if (!bar) return;
@@ -81,7 +80,6 @@ export function CaseNavBar({ homeHref, labels }: { homeHref: string; labels: { h
   }, []);
 
   const shown = progress >= SHOW_AT;
-  const cta = progress >= CTA_AT;
   const toTop = () =>
     window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
@@ -131,26 +129,15 @@ export function CaseNavBar({ homeHref, labels }: { homeHref: string; labels: { h
               <HomeIcon />
             </Link>
 
-            {/* Grid 0fr → 1fr opens the real width, so the bar (and its
-                outline) grows smoothly instead of jumping. */}
-            <div
-              className={`grid transition-[grid-template-columns,opacity] duration-300 ease-out ${cta ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0"}`}
+            <button
+              type="button"
+              onClick={() => openContact("case_nav")}
+              className="hero-pill mx-6 h-12 whitespace-nowrap rounded-full px-6 text-base font-medium lg:h-[52px]"
             >
-              <div className="-my-3 min-w-0 overflow-hidden py-3">
-                <div className="px-6">
-                  <button
-                    type="button"
-                    onClick={() => openContact("case_nav")}
-                    tabIndex={cta ? 0 : -1}
-                    className="hero-pill h-12 whitespace-nowrap rounded-full px-6 text-base font-medium lg:h-[52px]"
-                  >
-                    {labels.cta}
-                  </button>
-                </div>
-              </div>
-            </div>
+              {labels.cta}
+            </button>
 
-            <button type="button" onClick={toTop} aria-label={labels.top} title={labels.top} className={`${roundButton} relative ${cta ? "ml-0" : "ml-6"}`}>
+            <button type="button" onClick={toTop} aria-label={labels.top} title={labels.top} className={`${roundButton} relative`}>
               <ChevronUpIcon />
             </button>
           </div>

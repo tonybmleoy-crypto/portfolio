@@ -10,6 +10,11 @@ export const fintrack: CaseStudy = {
   coverHeight: 2037,
   coverPlain: true,
   coverSide: true,
+  brief: {
+    problem: "The budget tracker's first screens were built from a hunch: an overloaded dashboard, no main action, numbers without context. It had to be shown to investors.",
+    did: "I ran 8 in-depth interviews and a competitor benchmark, redesigned the home, statistics and savings-goal screens, and added logging an expense from the lock screen.",
+    result: "In the follow-up test, key tasks got 40% faster and 85% of participants added an expense without trouble.",
+  },
   sections: [
     { type: "chapter", title: "Context" },
     {

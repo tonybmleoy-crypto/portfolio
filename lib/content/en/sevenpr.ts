@@ -14,6 +14,11 @@ export const sevenpr: CaseStudy = {
     width: 1920,
     height: 1210,
   },
+  brief: {
+    problem: "An investment platform needed the investor journey built from scratch, from sign-up to tracking the portfolio, without changing its set business logic.",
+    did: "I designed sign-up, the asset catalog with comparable parameters, and the portfolio dashboard, and built a 40+ component UI kit together with a second designer.",
+    result: "18% fewer unique interface elements, and new screens are built about 30% faster.",
+  },
   sections: [
     { type: "chapter", title: "Context" },
     {

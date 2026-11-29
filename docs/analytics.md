@@ -52,10 +52,27 @@ unbiased interest, particularly when automatic next-case navigation is included.
 ## Tagged links to distribute
 
 Use these for new links; existing visits cannot be attributed retroactively.
+Each is a short path on the site that redirects (307) to the home page with its
+`utm_*` tags; the mapping lives in `SHORT_LINKS` in `next.config.ts`. One link per
+placement, so `utm_content` tells apart the profile, a post and a direct message
+on the same network. PostHog records the tags on the first pageview; break
+`contact_intent` down by `utm_source` / `utm_content` to see which placement
+brings people who get in touch.
 
-- Telegram: `https://lopatinanton.vercel.app/?utm_source=telegram&utm_medium=social&utm_campaign=portfolio`
-- LinkedIn: `https://lopatinanton.vercel.app/?utm_source=linkedin&utm_medium=social&utm_campaign=portfolio`
-- Behance: `https://lopatinanton.vercel.app/?utm_source=behance&utm_medium=referral&utm_campaign=portfolio`
-- Resume: `https://lopatinanton.vercel.app/?utm_source=resume&utm_medium=document&utm_campaign=portfolio`
+| Placement | Link |
+| --- | --- |
+| Resume (RU PDF) | `https://lopatinanton.vercel.app/cv` |
+| Resume (EN PDF) | `https://lopatinanton.vercel.app/cv-en` |
+| Telegram profile / bio | `https://lopatinanton.vercel.app/tg` |
+| Telegram message to a recruiter | `https://lopatinanton.vercel.app/dm` |
+| LinkedIn profile (RU audience) | `https://lopatinanton.vercel.app/in` |
+| LinkedIn profile (EN audience) | `https://lopatinanton.vercel.app/in-en` |
+| LinkedIn post | `https://lopatinanton.vercel.app/post` |
+| Behance profile (RU) | `https://lopatinanton.vercel.app/be` |
+| Behance profile (EN) | `https://lopatinanton.vercel.app/be-en` |
+| Job application form (hh.ru etc.) | `https://lopatinanton.vercel.app/hh` |
+
+To add a placement, add a row to `SHORT_LINKS` and here. Do not reuse a path the
+site already serves (`/work`, `/en`, `/about`, `/playground`, `/admin`, `/lab`).
 
 Do not put names, email addresses or other personal data in campaign parameters.

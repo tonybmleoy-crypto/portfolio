@@ -63,7 +63,7 @@ export interface HomeContent {
   resumeLabel: string;
   contactDialog: { title: string; close: string; copy: string; copied: string };
   /** Case page chrome: the contents list, the next-case block and image zoom. */
-  caseNav: { back: string; top: string; contents: string; decision: string; quote: string; insights: string; summary: string; next: string; keepScrolling: string; zoom: string; closeZoom: string };
+  caseNav: { back: string; top: string; contents: string; decision: string; quote: string; insights: string; summary: string; problem: string; did: string; result: string; next: string; keepScrolling: string; zoom: string; closeZoom: string };
   playground: { emptyTitle: string; emptyBody: string };
   projects: ProjectCard[];
   viewCase: string;
@@ -143,6 +143,11 @@ export interface CaseStudy {
   coverSide?: boolean;
   coverVideo?: { mp4: string; webm?: string; width: number; height: number };
   role?: string;
+  /**
+   * The case in three lines for a reader who only scans: the problem, what
+   * the author did personally, and what came of it. Shown in "Итог".
+   */
+  brief?: { problem: string; did: string; result: string };
   sections: Section[];
 }
 

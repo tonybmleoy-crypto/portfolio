@@ -9,6 +9,11 @@ export const vodokachka: CaseStudy = {
   coverHeight: 2072,
   coverPlain: true,
   coverSide: true,
+  brief: {
+    problem: "At peak hours waiters couldn't keep up with orders: a guest waited 12 minutes just for the order to reach the system.",
+    did: "As the only designer, I measured the service, found the bottleneck, chose QR ordering with no app to install, and designed the service on top of iiko.",
+    result: "Time for an order to reach the system halved, and the average check per guest grew 30%.",
+  },
   sections: [
     { type: "chapter", title: "Context" },
     {

@@ -29,8 +29,8 @@
       "timeline": "2025",
       "users": "144k",
       "description": {
-        "ru": "Разработка дизайна iOS-приложения",
-        "en": "Development of iOS application design"
+        "ru": "Провёл интервью и UX-тесты и переделал ключевые экраны трекера бюджета: сценарии быстрее на 40%",
+        "en": "Ran interviews and usability tests, then redesigned a budget tracker's key screens: tasks 40% faster"
       }
     },
     "7pr": {
@@ -40,8 +40,8 @@
       "timeline": "2025",
       "users": "",
       "description": {
-        "ru": "Создание ключевых экранов для сервиса и поддержка дизайн-системы",
-        "en": "Creating key screens for the service and supporting the design system"
+        "ru": "Спроектировал путь инвестора в недвижимость: регистрация, выбор объекта и дашборд портфеля",
+        "en": "Designed the real-estate investor journey: sign-up, choosing an asset and the portfolio dashboard"
       }
     },
     "vodokachka": {
@@ -124,8 +124,8 @@
     }
   },
   "projectOrder": [
-    "linky",
     "rentag",
+    "linky",
     "fintrack",
     "7pr",
     "vodokachka"

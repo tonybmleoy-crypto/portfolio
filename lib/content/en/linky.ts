@@ -9,6 +9,11 @@ export const linky: CaseStudy = {
   coverWidth: 2400,
   coverHeight: 1500,
   coverVideo: { mp4: "/images/linky/hero.mp4", width: 3200, height: 2000 },
+  brief: {
+    problem: "People send the same links several times a day, and each time leave the chat to dig them out of tabs and notes.",
+    did: "I did all of it myself: research, UX, visual design, the Figma UI kit, the app code, the landing page and releases.",
+    result: "A Windows and macOS app that pastes a saved link into any field with Ctrl + Alt + V. Two releases shipped.",
+  },
   sections: [
     { type: "chapter", title: "About the project" },
     {

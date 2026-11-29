@@ -18,7 +18,8 @@ import { NextCase } from "./NextCase";
  * exactly the column's width.
  *
  * No footer: the page ends on the next case card, and scrolling on from
- * there opens it. Contacts stay one tap away in the floating bar.
+ * there opens it. Contacts stay one tap away in the floating bar, which
+ * shows "Обсудим?" from early on.
  */
 export function CaseShell({
   caseStudy,

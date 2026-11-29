@@ -8,6 +8,11 @@ export const rentag: CaseStudy = {
   coverImage: "/images/rentag/cover.png",
   coverWidth: 1400,
   coverHeight: 1129,
+  brief: {
+    problem: "Clients and contractors found each other on the platform but left for messengers to agree on payment: the platform had no way to protect the money.",
+    did: "I read about 200 chat threads and competitor reviews, then designed a safe deal: staged escrow, deal terms that change as the work goes, and neutral arbitration.",
+    result: "Over 40% of safe deals are multi-stage, over 55% reach the archive, and fewer than 10% end in a dispute.",
+  },
   sections: [
     { type: "chapter", title: "Context" },
     {

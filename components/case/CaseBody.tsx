@@ -416,28 +416,49 @@ function Cover({ caseStudy }: { caseStudy: CaseStudy }) {
 }
 
 /**
- * The outcome up front: the case's key figures right under the cover, for a
- * reader who gives the case half a minute. The full results stay at the end.
+ * The outcome up front, for a reader who gives the case half a minute: the
+ * problem, what the author did personally and what came of it, then the key
+ * figures. The full story and results stay below.
  */
 function Summary({ caseStudy, labels }: { caseStudy: CaseStudy; labels: Labels }) {
   const stats = caseStudy.sections.find((s) => s.type === "stats");
-  if (!stats || stats.type !== "stats") return null;
+  const brief = caseStudy.brief;
+  if (!brief && stats?.type !== "stats") return null;
+  const rows = brief
+    ? [
+        { label: labels.problem, text: brief.problem },
+        { label: labels.did, text: brief.did },
+        { label: labels.result, text: brief.result },
+      ]
+    : [];
   return (
     <div className={card}>
       <Tag kind="result" icon={<Chart {...iconProps} />}>
         {labels.summary}
       </Tag>
-      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-        {stats.items.map((stat, i) => (
-          // Label before value in the markup (dt, dd), value on top on screen.
-          // In a reversed column, justify-end is the top: every figure starts
-          // on the same line however many lines its label takes.
-          <div key={i} className="flex flex-col-reverse justify-end gap-1">
-            <dt className="text-sm leading-5 text-muted">{stat.label}</dt>
-            <dd className="text-[28px] font-medium leading-8 tracking-[-0.025em] text-[color:var(--accent-green-strong)]">{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
+      {rows.length > 0 && (
+        <dl className="mt-5 flex flex-col gap-4">
+          {rows.map((row) => (
+            <div key={row.label} className="flex flex-col gap-1 sm:flex-row sm:gap-6">
+              <dt className="shrink-0 text-sm leading-6 text-muted sm:w-[120px]">{row.label}</dt>
+              <dd className="leading-6 tracking-[-0.016em]">{row.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {stats?.type === "stats" && (
+        <dl className={`grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 ${rows.length ? "mt-6 border-t border-[color:var(--border)] pt-6" : "mt-5"}`}>
+          {stats.items.map((stat, i) => (
+            // Label before value in the markup (dt, dd), value on top on screen.
+            // In a reversed column, justify-end is the top: every figure starts
+            // on the same line however many lines its label takes.
+            <div key={i} className="flex flex-col-reverse justify-end gap-1">
+              <dt className="text-sm leading-5 text-muted">{stat.label}</dt>
+              <dd className="text-[28px] font-medium leading-8 tracking-[-0.025em] text-[color:var(--accent-green-strong)]">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   );
 }

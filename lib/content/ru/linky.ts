@@ -9,6 +9,11 @@ export const linky: CaseStudy = {
   coverWidth: 2400,
   coverHeight: 1500,
   coverVideo: { mp4: "/images/linky/hero.mp4", width: 3200, height: 2000 },
+  brief: {
+    problem: "Одни и те же ссылки приходится отправлять по нескольку раз в день, и каждый раз — выходить из переписки и искать их по вкладкам и заметкам.",
+    did: "Сделал всё сам: исследование, UX, визуальный дизайн, UI-kit в Figma, код приложения, лендинг и релизы.",
+    result: "Приложение для Windows и macOS вставляет сохранённую ссылку в любое поле по Ctrl + Alt + V. Вышло два релиза.",
+  },
   sections: [
     { type: "chapter", title: "О проекте" },
     {
