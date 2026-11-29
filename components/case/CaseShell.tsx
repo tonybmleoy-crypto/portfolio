@@ -2,6 +2,7 @@ import type { SocialLinks } from "@/lib/content";
 import type { CaseStudy, Dictionary, Locale } from "@/lib/types";
 import { homeHref, workHref } from "@/lib/paths";
 import { caseContents } from "@/lib/caseContents";
+import { CookieLinks } from "../CookieConsent";
 import { ContactDialog } from "../home/ContactDialog";
 import { KoiBackground } from "../home/KoiBackground";
 import { ProjectCardView } from "../home/ProjectCardView";
@@ -70,6 +71,8 @@ export function CaseShell({
                 />
               </NextCase>
             )}
+            {/* Case pages have no footer: cookie settings sit at the very end. */}
+            <CookieLinks className="mt-6 justify-center" />
           </main>
         </div>
 

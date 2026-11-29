@@ -1,10 +1,13 @@
 import type { SocialLinks } from "@/lib/content";
 import type { Dictionary, Locale } from "@/lib/types";
 import { navLinkClass } from "@/lib/glassStyles";
+import { CookieLinks } from "./CookieConsent";
 
 /**
  * Footer of the home sections (Figma: "Главная v2", node 1000:1696): no frame
  * or fill, as wide as the home container.
+ *
+ * Under the name: cookie settings and the privacy page.
  *
  * Four contact links. The CV is left out: the profile card's "Резюме" button
  * already carries it. Mail is "Почта", not a service name.
@@ -30,6 +33,8 @@ export function SiteFooter({ dict, socialLinks }: { locale: Locale; dict: Dictio
       <div className="flex flex-col gap-1">
         <p className="font-medium leading-6 tracking-[-0.016em] text-foreground">{dict.home.footerName}</p>
         <p className="text-sm font-medium text-muted">{dict.home.contactTitle}</p>
+        {/* Link text, not the hover pill, on the container edge. */}
+        <CookieLinks className="-ml-3 mt-1" />
       </div>
       {/* Negative margins put the link text, not the hover pill, on the edges. */}
       <nav aria-label="Contacts" className="-mx-3 flex items-center justify-between sm:-ml-4 sm:mr-0 sm:justify-start lg:-mr-4 lg:ml-0">
