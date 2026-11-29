@@ -1,39 +1,37 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { getAnalyticsConsent, OPEN_COOKIE_SETTINGS, setAnalyticsConsent, subscribeAnalyticsConsent } from "@/lib/analytics-consent";
 import { pageContext } from "@/lib/analytics-rules";
+import { openPrivacy, PrivacyDialog } from "./PrivacyDialog";
 
 const subscribeHydration = () => () => {};
 
 const isEnglish = (pathname: string | null) => /^\/en(?:\/|$)/.test(pathname ?? "");
 
-const quietLink =
-  "inline-flex min-h-11 items-center rounded-full px-3 text-sm text-muted underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground";
-
-/** Reopens the consent banner as settings. */
+/** Reopens the consent banner as settings, in the footer link style. */
 export function CookieSettingsButton({ english = false }: { english?: boolean }) {
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))} className={`ph-no-capture ${quietLink}`}>
+    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))} className="ph-no-capture nav-link">
       {english ? "Cookie settings" : "Настройки cookies"}
     </button>
   );
 }
 
 /**
- * "Cookie settings" and the privacy page, as quiet links. The home footer and
- * the end of a case page carry them, so the choice can be changed anywhere.
+ * "Cookie settings" and the privacy dialog in the site's link style. The home
+ * footer and the end of a case page carry them, so the choice can be changed
+ * anywhere.
  */
 export function CookieLinks({ className = "" }: { className?: string }) {
   const english = isEnglish(usePathname());
   return (
-    <div className={`ph-no-capture flex flex-wrap items-center gap-x-1 ${className}`}>
+    <div className={`ph-no-capture flex flex-wrap items-center ${className}`}>
       <CookieSettingsButton english={english} />
-      <Link href={english ? "/en/privacy" : "/privacy"} className={quietLink}>
+      <button type="button" onClick={openPrivacy} className="nav-link">
         {english ? "Privacy & cookies" : "Данные и cookies"}
-      </Link>
+      </button>
     </div>
   );
 }
@@ -47,7 +45,7 @@ export function CookieLinks({ className = "" }: { className?: string }) {
  * before anything runs, how to change the choice, and a link to the details.
  * Both choices look the same: declining must be as easy as allowing.
  */
-export function CookieConsent() {
+export function CookieConsent({ email }: { email: string }) {
   const pathname = usePathname();
   const consent = useSyncExternalStore(subscribeAnalyticsConsent, getAnalyticsConsent, () => null);
   const ready = useSyncExternalStore(subscribeHydration, () => true, () => false);
@@ -55,7 +53,7 @@ export function CookieConsent() {
   const region = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const english = isEnglish(pathname);
-  const isPublic = pageContext(pathname).publicPage || /^\/(en\/)?privacy\/?$/.test(pathname);
+  const isPublic = pageContext(pathname).publicPage;
   const visible = ready && isPublic && (consent === null || settingsOpen);
   const closable = settingsOpen && consent !== null;
 
@@ -79,12 +77,16 @@ export function CookieConsent() {
     close();
   }
 
-  if (!visible) return null;
+  if (!isPublic) return null;
+  const dialog = <PrivacyDialog english={english} email={email} />;
+  if (!visible) return dialog;
 
   const button =
     "min-h-11 flex-1 rounded-full border border-border bg-[color:var(--fill-quiet)] px-4 text-sm font-medium text-foreground transition-[background-color,transform] duration-150 hover:bg-[color:var(--fill-quiet-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
   return (
+    <>
+      {dialog}
     <section
       ref={region}
       role="region"
@@ -124,9 +126,9 @@ export function CookieConsent() {
         {english
           ? "Analytics cookies, only with your consent. You can change it at the bottom of the page. "
           : "Cookies для аналитики, только с твоего согласия. Изменить выбор можно внизу страницы. "}
-        <Link href={english ? "/en/privacy" : "/privacy"} onClick={() => setSettingsOpen(false)} className="text-foreground underline underline-offset-4">
+        <button type="button" onClick={openPrivacy} className="text-foreground underline underline-offset-4">
           {english ? "Details" : "Подробнее"}
-        </Link>
+        </button>
       </p>
       <div className="mt-3 flex gap-2">
         <button type="button" onClick={() => choose("denied")} className={button}>
@@ -137,5 +139,6 @@ export function CookieConsent() {
         </button>
       </div>
     </section>
+    </>
   );
 }

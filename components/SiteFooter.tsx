@@ -34,7 +34,7 @@ export function SiteFooter({ dict, socialLinks }: { locale: Locale; dict: Dictio
         <p className="font-medium leading-6 tracking-[-0.016em] text-foreground">{dict.home.footerName}</p>
         <p className="text-sm font-medium text-muted">{dict.home.contactTitle}</p>
         {/* Link text, not the hover pill, on the container edge. */}
-        <CookieLinks className="-ml-3 mt-1" />
+        <CookieLinks className="-ml-4 mt-1" />
       </div>
       {/* Negative margins put the link text, not the hover pill, on the edges. */}
       <nav aria-label="Contacts" className="-mx-3 flex items-center justify-between sm:-ml-4 sm:mr-0 sm:justify-start lg:-mr-4 lg:ml-0">

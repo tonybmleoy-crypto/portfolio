@@ -82,7 +82,7 @@ Do not put names, email addresses or other personal data in campaign parameters.
 
 PostHog is not initialized until an explicit `accepted` preference is present.
 The public RU/EN notice offers equally styled accept/decline actions. Settings
-and a `/privacy` or `/en/privacy` explanation are available at the bottom of public pages.
+and the "Данные и cookies" / "Privacy & cookies" dialog are available at the bottom of public pages.
 The versioned preference expires 180 days after the decision, without sliding renewal.
 Missing, malformed, expired or blocked storage fails closed; an explicit choice can
 apply in memory for the current document when persistent storage is blocked.
