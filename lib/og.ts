@@ -5,8 +5,8 @@ export const SITE_URL = "https://lopatinanton.vercel.app";
 /**
  * Link preview for messengers and socials. Telegram (and a few others) play
  * og:video right in the chat, so a shared link shows the work instead of a
- * still. The clip is a 5-second cut through the case cards; cover.jpg is its
- * first frame, for clients that only read og:image.
+ * still. The clip is an 11-second loop where each case flows into the next;
+ * cover.jpg is a 1200×630 still of it for clients that only read og:image.
  * Rebuild both with scripts/og-video.swift when the cards change.
  */
 export function openGraph(locale: "ru" | "en", title: string, description: string): Metadata["openGraph"] {
@@ -19,6 +19,6 @@ export function openGraph(locale: "ru" | "en", title: string, description: strin
     description,
     images: [{ url: "/og/cover.jpg", width: 1200, height: 630, alt: title }],
     // Next resolves image URLs against metadataBase but not video ones.
-    videos: [{ url: `${SITE_URL}/og/works.mp4`, secureUrl: `${SITE_URL}/og/works.mp4`, type: "video/mp4", width: 1200, height: 630 }],
+    videos: [{ url: `${SITE_URL}/og/works.mp4`, secureUrl: `${SITE_URL}/og/works.mp4`, type: "video/mp4", width: 1080, height: 1080 }],
   };
 }
