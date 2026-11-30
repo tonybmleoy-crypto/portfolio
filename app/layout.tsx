@@ -6,13 +6,20 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { getSocialLinks } from "@/lib/content";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { themeInitScript } from "@/components/ThemeToggle";
+import { SITE_URL, openGraph } from "@/lib/og";
 import "./globals.css";
 
+const title = "Антон Лопатин — продуктовый дизайнер";
+const description =
+  "Продуктовый дизайнер: финтех и e-commerce, исследования, рост конверсии, масштабируемые дизайн-системы.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   // Russian by default; the English pages set their own.
-  title: "Антон Лопатин — продуктовый дизайнер",
-  description:
-    "Продуктовый дизайнер: финтех и e-commerce, исследования, рост конверсии, масштабируемые дизайн-системы.",
+  title,
+  description,
+  openGraph: openGraph("ru", title, description),
+  twitter: { card: "summary_large_image", images: ["/og/cover.jpg"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
