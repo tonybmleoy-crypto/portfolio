@@ -5,9 +5,9 @@ export const rentag: CaseStudy = {
   title: "Rentag: a safe deal for the construction market",
   subtitle:
     "How I protected both sides of a B2B marketplace with staged escrow and deal terms they can change as work goes on",
-  coverImage: "/images/rentag/cover.png",
-  coverWidth: 1400,
-  coverHeight: 1129,
+  coverImage: "/images/rentag/deal-cover.png",
+  coverWidth: 2160,
+  coverHeight: 1466,
   brief: {
     problem: "Clients and contractors found each other on the platform but left for messengers to agree on payment: the platform had no way to protect the money.",
     did: "I read about 200 chat threads and competitor reviews, then designed a safe deal: staged escrow, deal terms that change as the work goes, and neutral arbitration.",
@@ -120,12 +120,16 @@ export const rentag: CaseStudy = {
     {
       type: "image",
       src: "/images/rentag/flow-form.png",
+      width: 2477,
+      height: 1628,
       alt: "Rentag deal creation form",
       caption: "Deal creation form: choose a role → set terms → toggle stages → add stages with an amount and date",
     },
     {
       type: "image",
       src: "/images/rentag/info-tabs.png",
+      width: 2477,
+      height: 1030,
       alt: "Rentag info panel with tabs",
       caption: "Info panel: \"Stages / Status / History\" tabs with different card states",
     },
@@ -164,14 +168,18 @@ export const rentag: CaseStudy = {
     {
       type: "image",
       src: "/images/rentag/living-terms.png",
+      width: 2477,
+      height: 1572,
       alt: "Rentag \"Propose changes\" flow",
       caption: "\"Propose changes\" flow: stage list → edit a specific stage → \"before / after\" comparison",
     },
     {
       type: "image",
       src: "/images/rentag/deal-screen.png",
-      alt: "Rentag deal screen with proposed terms",
-      caption: "Deal screen with proposed terms",
+      width: 2477,
+      height: 1789,
+      alt: "Rentag safe deal screen",
+      caption: "Deal screen: a stage waits for funding, while changing terms and arbitration sit in the \"If something goes wrong\" block",
     },
     {
       type: "text",
@@ -190,6 +198,8 @@ export const rentag: CaseStudy = {
     {
       type: "image",
       src: "/images/rentag/revision.png",
+      width: 2477,
+      height: 1354,
       alt: "Sending a document for revision on Rentag",
       caption: "Sending a document for revision: a closed list of reasons plus a mandatory comment",
     },

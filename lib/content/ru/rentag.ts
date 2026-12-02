@@ -5,9 +5,9 @@ export const rentag: CaseStudy = {
   title: "Rentag: безопасная сделка для строительного рынка",
   subtitle:
     "Как я защитил обе стороны B2B-маркетплейса поэтапной заморозкой денег и условиями, которые можно менять по ходу работ",
-  coverImage: "/images/rentag/cover.png",
-  coverWidth: 1400,
-  coverHeight: 1129,
+  coverImage: "/images/rentag/deal-cover.png",
+  coverWidth: 2160,
+  coverHeight: 1466,
   brief: {
     problem: "Заказчики и подрядчики находили друг друга на платформе, но договариваться об оплате уходили в мессенджеры: защиты денег на площадке не было.",
     did: "Разобрал около 200 переписок и отзывы о конкурентах, спроектировал безопасную сделку: поэтапную заморозку средств, изменение условий по ходу работ и нейтральный арбитраж.",
@@ -120,6 +120,8 @@ export const rentag: CaseStudy = {
     {
       type: "image",
       src: "/images/rentag/flow-form.png",
+      width: 2477,
+      height: 1628,
       alt: "Форма создания сделки Rentag",
       caption:
         "Форма создания сделки: выбор роли → условия → тоггл этапов → добавление этапов с суммой и датой",
@@ -127,6 +129,8 @@ export const rentag: CaseStudy = {
     {
       type: "image",
       src: "/images/rentag/info-tabs.png",
+      width: 2477,
+      height: 1030,
       alt: "Информационный блок с вкладками Rentag",
       caption: "Информационный блок: вкладки Этапы / Статус / История с разными состояниями карточки",
     },
@@ -165,14 +169,18 @@ export const rentag: CaseStudy = {
     {
       type: "image",
       src: "/images/rentag/living-terms.png",
+      width: 2477,
+      height: 1572,
       alt: "Флоу «Предложить изменения» Rentag",
       caption: "Флоу «Предложить изменения»: список этапов → редактирование конкретного этапа → сравнение «было / стало»",
     },
     {
       type: "image",
       src: "/images/rentag/deal-screen.png",
-      alt: "Экран сделки с предложенными условиями Rentag",
-      caption: "Экран сделки с предложенными условиями",
+      width: 2477,
+      height: 1789,
+      alt: "Экран безопасной сделки Rentag",
+      caption: "Экран сделки: этап ждёт внесения средств, а изменения условий и арбитраж собраны в блоке «Если что-то пошло не так»",
     },
     {
       type: "text",
@@ -191,6 +199,8 @@ export const rentag: CaseStudy = {
     {
       type: "image",
       src: "/images/rentag/revision.png",
+      width: 2477,
+      height: 1354,
       alt: "Отправка документа на доработку Rentag",
       caption: "Отправка документа на доработку: закрытый список причин и обязательный комментарий",
     },

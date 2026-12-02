@@ -75,9 +75,9 @@
         "ru": "Rentag: безопасная сделка для строительного рынка",
         "en": "Rentag: a safe deal for the construction market"
       },
-      "coverImage": "/images/rentag/cover.png",
-      "coverWidth": 1400,
-      "coverHeight": 1129,
+      "coverImage": "/images/rentag/deal-cover.png",
+      "coverWidth": 2160,
+      "coverHeight": 1466,
       "subtitle": {
         "ru": "Как я защитил обе стороны B2B-маркетплейса поэтапной заморозкой денег и условиями, которые можно менять по ходу работ",
         "en": "How I protected both sides of a B2B marketplace with staged escrow and deal terms they can change as work goes on"
