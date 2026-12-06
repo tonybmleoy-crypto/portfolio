@@ -5,9 +5,9 @@ export const SITE_URL = "https://lopatinanton.vercel.app";
 /**
  * Link preview for messengers and socials. Telegram (and a few others) play
  * og:video right in the chat, so a shared link shows the work instead of a
- * still. The clip is an 11-second loop where each case flows into the next;
- * cover.jpg is a 1200×630 still of it for clients that only read og:image.
- * Rebuild both with scripts/og-video.swift when the cards change.
+ * still. The clip is a 10-second loop: a dark wall of screens from every case,
+ * its columns drifting up and down; cover.jpg is a 1200×630 still of it for
+ * clients that only read og:image. Rebuild both with scripts/og-wall.swift.
  */
 export function openGraph(locale: "ru" | "en", title: string, description: string): Metadata["openGraph"] {
   return {
