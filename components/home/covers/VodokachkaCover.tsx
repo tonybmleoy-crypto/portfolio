@@ -1,5 +1,6 @@
 "use client";
 
+import { typograph } from "@/lib/typography";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type Transition } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -256,11 +257,11 @@ function MenuScreen({ added }: { added: boolean }) {
         <div className="px-[16em] pt-[18em]">
           <span className="text-[22em] font-semibold tracking-[-0.01em]">Горячее</span>
         </div>
-        <Dish name="Стейк из сибаса, бейби картофель" price="530 ₽" weight="140 г" photo="steak" soldOut />
+        <Dish name="Стейк из&nbsp;сибаса, бейби картофель" price="530 ₽" weight="140 г" photo="steak" soldOut />
         <Divider />
         <Dish name="Оссобуко, картофельное пюре" price="800 ₽" weight="260 г" photo="ossobuko" count={added ? 1 : 0} />
         <Divider />
-        <Dish name="Котлеты из индейки, пюре" price="800 ₽" weight="260 г" photo="kotlety" />
+        <Dish name="Котлеты из&nbsp;индейки, пюре" price="800 ₽" weight="260 г" photo="kotlety" />
       </div>
 
       <div className="mx-[17em] mt-[16em] rounded-[26em] bg-white">
@@ -389,14 +390,14 @@ function DishSheet() {
         </div>
         <div className="mt-[14em] h-[1em] bg-[#ececec]" />
         <div className="mt-[16em] flex items-center justify-between">
-          <span className="text-[18em] font-medium">Подробнее о блюде</span>
+          <span className="text-[18em] font-medium">Подробнее о&nbsp;блюде</span>
           <svg viewBox="0 0 24 24" className="size-[18em]" fill="none" stroke={GREY} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
             <path d="m6 15 6-6 6 6" />
           </svg>
         </div>
         <div className="mt-[10em]">
           <p className="line-clamp-3 text-[12.5em] leading-[1.35] text-[#8a8a8a]">
-            Классическое итальянское блюдо, где нежное оссобуко из говядины, томленое с овощами и вином, подаётся с кремовым картофельным пюре
+            {typograph("Классическое итальянское блюдо, где нежное оссобуко из говядины, томленое с овощами и вином, подаётся с кремовым картофельным пюре", "ru")}
           </p>
         </div>
       </div>
@@ -417,7 +418,7 @@ function CheckoutSheet({ paying }: { paying: boolean }) {
   return (
     <div className="relative h-full">
       <div className="flex h-[80em] items-center justify-between pl-[16em] pr-[16em]">
-        <span className="text-[24em] font-bold tracking-[-0.015em]">1 блюдо на 800 ₽</span>
+        <span className="text-[24em] font-bold tracking-[-0.015em]">1 блюдо на&nbsp;800 ₽</span>
         <span className="grid size-[44em] place-items-center rounded-full bg-white shadow-[0_2em_10em_rgba(0,0,0,0.12)]">
           <svg viewBox="0 0 24 24" className="size-[18em]" fill="none" stroke={INK} strokeWidth={2.4} strokeLinecap="round">
             <path d="M6 6l12 12M18 6 6 18" />
@@ -448,7 +449,7 @@ function CheckoutSheet({ paying }: { paying: boolean }) {
           <rect x="3" y="5" width="18" height="14" rx="3" />
           <path d="m4 7 8 6 8-6" />
         </svg>
-        <span className="flex-1 text-[16em] font-medium">Отправить чек на почту</span>
+        <span className="flex-1 text-[16em] font-medium">Отправить чек на&nbsp;почту</span>
         <svg viewBox="0 0 24 24" className="size-[16em]" fill="none" stroke={INK} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -458,7 +459,7 @@ function CheckoutSheet({ paying }: { paying: boolean }) {
         {[
           "Я согласен(-а) заплатить лицензионное вознаграждение 3 ₽ за доступ к платформе, функционал «оплата заказа»",
           "Я ознакомлен(-а) и согласен(-а) с условиями Лицензионного соглашения и Политикой конфиденциальности",
-        ].map((t) => (
+        ].map((t) => typograph(t, "ru")).map((t) => (
           <div key={t} className="flex items-start gap-[12em]">
             <span className="mt-[2em] grid size-[20em] shrink-0 place-items-center rounded-[6em]" style={{ background: ORANGE }}>
               <svg viewBox="0 0 24 24" className="size-[14em]" fill="none" stroke="white" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
@@ -511,7 +512,7 @@ function SuccessScreen({ shown }: { shown: boolean }) {
       <div className="mt-[44em] text-center">
         <div className="text-[28em] font-bold tracking-[-0.02em]">Оплата прошла успешно!</div>
         <div className="mt-[6em]">
-          <span className="text-[16em] font-medium">Мы уже начали готовить ваш заказ</span>
+          <span className="text-[16em] font-medium">Мы&nbsp;уже&nbsp;начали готовить ваш заказ</span>
         </div>
       </div>
       <div className="mx-[16em] mt-[44em] rounded-[28em] bg-white p-[8em] shadow-[0_4em_20em_rgba(0,0,0,0.05)]">
@@ -530,7 +531,7 @@ function SuccessScreen({ shown }: { shown: boolean }) {
           </div>
         </div>
         <div className="grid h-[52em] place-items-center rounded-[22em] bg-white shadow-[0_2em_12em_rgba(0,0,0,0.1)]">
-          <span className="text-[18em] font-medium">Назад к меню</span>
+          <span className="text-[18em] font-medium">Назад к&nbsp;меню</span>
         </div>
       </div>
     </div>

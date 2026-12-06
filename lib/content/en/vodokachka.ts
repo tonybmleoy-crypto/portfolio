@@ -48,7 +48,7 @@ export const vodokachka: CaseStudy = {
     {
       type: "insight",
       label: "The diagnosis",
-      body: "The kitchen kept up with the volume. The delay built up at order-taking: waiters couldn't \"turn\" that many orders and sent them to the kitchen in uneven batches. I found this before drawing the first screen. With the kitchen as the bottleneck, self-ordering would have made things worse.",
+      body: "The kitchen kept up with the volume. The delay built up at order-taking: waiters couldn't \"turn\" that many orders and sent them to the kitchen in uneven batches. I found this before starting the design. If the kitchen had been the bottleneck, self-ordering would have added load to it.",
     },
     {
       type: "list",
@@ -80,7 +80,7 @@ export const vodokachka: CaseStudy = {
       tone: "decision",
       heading: "Design",
       body: [
-        "A guest scans the QR code on the table, builds an order and pays on the bank's side. The waiter brings the dish to the table the order came from. I was competing with the waiter: ordering had to take no longer than raising a hand, so I dropped registration and every other mandatory step.",
+        "A guest scans the QR code on the table, builds an order and pays on the bank's side. The waiter brings the dish to the table the order came from. The goal: ordering by QR had to take no longer than calling a waiter, so I dropped registration and every other mandatory step.",
       ],
     },
     {

@@ -114,7 +114,7 @@ export const sevenpr: CaseStudy = {
     {
       type: "highlight",
       label: "What I ran into",
-      body: "The first versions of the components didn't line up: buttons of different sizes, fields that behaved differently. I took several iterations to bring them into one system. It took longer than I'd planned, and screens came together faster afterwards.",
+      body: "The first versions of the components didn't line up: buttons of different sizes, fields that behaved differently. I took several iterations to bring them into one system. It took longer than planned, but screens came together faster afterwards.",
     },
     {
       type: "text",
@@ -155,7 +155,7 @@ export const sevenpr: CaseStudy = {
       type: "text",
       tone: "decision",
       body: [
-        "Property catalog. Here an investor compares assets and chooses where to put money. I put yield, entry threshold and term at the front of each card. Filters keep your place in the list.",
+        "Property catalog. Here an investor compares assets and chooses where to put money. I put yield, entry threshold and term at the front of each card. Filters keep the position in the list.",
       ],
     },
     {

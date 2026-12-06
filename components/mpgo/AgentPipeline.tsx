@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "iconsax-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { typograph, typographTree } from "@/lib/typography";
 
 /**
  * The MPGO component cycle as a live Claude Code session: a small agent runs
@@ -15,14 +16,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 
 type Who = "agent" | "both";
-const STEPS: { title: string; who: Who; desc: string }[] = [
+const STEPS: { title: string; who: Who; desc: string }[] = typographTree([
+
   { title: "Аудит прода", who: "agent", desc: "Агент считает вставки и ручные подгонки в рабочих файлах десктопа и мобилки." },
   { title: "Сравнение", who: "agent", desc: "Агент сверяет кит с продом: чего не хватает, что не на токенах, что лишнее." },
-  { title: "План", who: "both", desc: "Агент пишет варианты, свойства, токены и что будет со вставками. Без моего «ок» сборка не начинается." },
-  { title: "Сборка", who: "agent", desc: "Агент пересобирает компонент на месте: переименовывает и дополняет варианты, вставки не ломаются." },
+  { title: "План", who: "both", desc: "Агент пишет варианты, свойства, токены и что будет со вставками. Сборка начинается после моего согласования." },
+  { title: "Сборка", who: "agent", desc: "Агент пересобирает компонент на месте: переименовывает и дополняет варианты, вставки сохраняются." },
   { title: "Проверка", who: "both", desc: "Агент снимает скриншоты компонента и всех вставок. Я сверяю их с продом и принимаю." },
   { title: "Правило", who: "agent", desc: "Агент записывает решение и мои правки одной строкой в playbook и перечитывает его перед следующим компонентом." },
-];
+], "ru");
 
 type Comp = {
   name: string;
@@ -34,14 +36,15 @@ type Comp = {
   resultFix?: string;
   rule: string;
 };
-const COMPONENTS: Comp[] = [
+const COMPONENTS: Comp[] = typographTree([
+
   { name: "table_cell", audit: "450 текстовых ячеек, 230 статусов, 136 с товаром", diff: "высоты 52, 63, 76 и 80 px заданы руками", plan: "свойство Size: S 48, M 64, L 80", build: "126 вариантов, оверрайды на месте", rule: "высоту строки задаёт Size" },
-  { name: "Button", audit: "у Outline и Ghost своя подложка", diff: "нет Pressed, дыры в сетке размеров", plan: "8 видов × 5 состояний × 4 размера + вид Filled", planFix: "Filled не нужен, синяя заливка и есть Accent", build: "160 вариантов Button и Icon button", rule: "одна роль, один вид кнопки" },
+  { name: "Button", audit: "у Outline и Ghost своя подложка", diff: "нет Pressed, неполная сетка размеров", plan: "8 видов × 5 состояний × 4 размера + вид Filled", planFix: "Filled не нужен, синяя заливка и есть Accent", build: "160 вариантов Button и Icon button", rule: "одна роль, один вид кнопки" },
   { name: "Icons", audit: "36 иконок, цвет залит вручную", diff: "цвет не на токене", plan: "один слой, цвет из токена", build: "цвет перенесён на 1159 инстансов", rule: "флаги и логотипы не перекрашивать" },
   { name: "state_screen", audit: "пустые экраны и ошибки нарисованы в макетах", diff: "компонента в ките нет", plan: "7 типов в двух размерах", build: "иллюстрация, заголовок, подпись, кнопки", resultFix: "у нас ошибка оранжевым", rule: "ошибка в MPGO оранжевая" },
   { name: "Tag", audit: "Tag, status_label и Chips путают", diff: "теги красят мимо палитры", plan: "Soft и Solid, 6 новых цветов", planFix: "палитру не расширяем", build: "5 типов на существующих токенах", rule: "палитра не растёт" },
-  { name: "filter_item", audit: "224 инстанса в макетах", diff: "клик проваливается в слой field", plan: "убрать field, дропдаун за край", build: "224 инстанса сохранили подписи", resultFix: "hover светлее, 5 % вместо 12 %", rule: "hover фильтра 5 %" },
-];
+  { name: "filter_item", audit: "224 инстанса в макетах", diff: "клик выделяет вложенный слой field", plan: "убрать field, дропдаун за край", build: "224 инстанса сохранили подписи", resultFix: "hover светлее, 5 % вместо 12 %", rule: "hover фильтра 5 %" },
+], "ru");
 
 type Ev =
   | { kind: "start"; comp: number; step: number }
@@ -126,7 +129,7 @@ function Pill({ kind, children }: { kind: "agent" | "me" | "rule" | "quiet"; chi
   return <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium leading-4 ${color}`}>{children}</span>;
 }
 
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const cap = (t: string) => typograph(t.charAt(0).toUpperCase() + t.slice(1), "ru");
 
 type Line = { key: string; who: "agent" | "you" | "sep" | "rule" | "wait"; text: string };
 
@@ -147,7 +150,7 @@ export function AgentPipeline() {
   const atGate = ev.kind === "gate";
 
   // Advance through the script while visible and playing. The gate waits for
-  // the reader's «ок» and gives it on its own after a pause.
+  // the reader's approval and gives it on its own after a pause.
   useEffect(() => {
     if (!running || !inView) return;
     const t = setTimeout(() => setI((n) => (n + 1) % events.length), DELAY[ev.kind]);
@@ -163,11 +166,11 @@ export function AgentPipeline() {
     const e = events[k];
     if (e.kind === "rule") rules++;
     if (e.comp !== ev.comp) continue;
-    if (e.kind === "start") lines.push({ key: `${k}`, who: "sep", text: `Компонент ${e.comp + 1} из ${COMPONENTS.length}` });
+    if (e.kind === "start") lines.push({ key: `${k}`, who: "sep", text: `Компонент\u00a0${e.comp + 1}\u00a0из\u00a0${COMPONENTS.length}` });
     else if (e.kind === "agent") lines.push({ key: `${k}`, who: "agent", text: cap(e.text) });
     else if (e.kind === "you") lines.push({ key: `${k}`, who: "you", text: cap(e.text) });
     else if (e.kind === "rule") lines.push({ key: `${k}`, who: "rule", text: cap(e.text) });
-    else if (e.kind === "gate") lines.push(k === i ? { key: `${k}w`, who: "wait", text: "Жду «ок» на план" } : { key: `${k}`, who: "you", text: "Ок" });
+    else if (e.kind === "gate") lines.push(k === i ? { key: `${k}w`, who: "wait", text: "Жду согласования плана" } : { key: `${k}`, who: "you", text: "Согласовано" });
   }
   const visible = lines.slice(-4);
 
@@ -199,7 +202,7 @@ export function AgentPipeline() {
         {/* Header */}
         <div className="flex items-center gap-2">
           <Pill kind="quiet">
-            Компонент {ev.comp + 1} из {COMPONENTS.length}
+            Компонент {ev.comp + 1}&nbsp;из&nbsp;{COMPONENTS.length}
           </Pill>
           <span className="min-w-0 flex-1 truncate text-sm font-medium">{comp.name}</span>
           <AnimatePresence initial={false} mode="wait">
@@ -210,7 +213,7 @@ export function AgentPipeline() {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Pill kind="rule">+{rules} в playbook</Pill>
+              <Pill kind="rule">+{rules}&nbsp;в&nbsp;playbook</Pill>
             </motion.span>
           </AnimatePresence>
           <button
@@ -317,7 +320,7 @@ export function AgentPipeline() {
                 <span className="text-sm font-medium">
                   {k + 1}. {st.title}
                 </span>
-                {st.who === "both" ? <Pill kind="me">Агент делает, я решаю</Pill> : <Pill kind="agent">Делает агент</Pill>}
+                {st.who === "both" ? <Pill kind="me">Агент и&nbsp;я</Pill> : <Pill kind="agent">Делает агент</Pill>}
               </div>
               <p className="mt-2 text-sm leading-5 text-muted">{st.desc}</p>
             </div>
@@ -363,7 +366,7 @@ export function AgentPipeline() {
                       className="rounded-full px-4 py-1.5 text-sm font-medium transition-transform duration-150 hover:scale-[1.03] active:scale-[0.96]"
                       style={{ background: "var(--cta-bg)", color: "var(--cta-fg)", boxShadow: "var(--cta-shadow)" }}
                     >
-                      Дать «ок»
+                      Согласовать
                     </button>
                   </div>
                 )}

@@ -4,7 +4,7 @@ export const fintrack: CaseStudy = {
   slug: "fintrack",
   title: "Redesigning the key screens of the FinTrack app",
   subtitle:
-    "The team asked me to run research, test the interfaces and propose improvements. I went further and redesigned the key screens.",
+    "The team asked me to run research, test the interfaces and propose improvements. Based on the results, I redesigned the key screens.",
   coverImage: "/images/fintrack/hero-promo.gif",
   coverWidth: 1005,
   coverHeight: 2037,
@@ -19,7 +19,7 @@ export const fintrack: CaseStudy = {
     { type: "chapter", title: "Context" },
     {
       type: "lead",
-      body: "A startup was building a personal budgeting app. When I joined, the team had already put together the first screens fast and without research. They felt something was off and couldn't name it.",
+      body: "A startup was building a personal budgeting app. When I joined, the team had already put together the first screens fast and without research. They could see the interface wasn't working but couldn't pin down why.",
     },
     {
       type: "list",
@@ -78,17 +78,17 @@ export const fintrack: CaseStudy = {
         {
           number: "01",
           title: "No primary CTA",
-          body: "You land on the home screen and don't know what to do. The add-expense button hides in the bottom navigation with no emphasis.",
+          body: "The home screen has no clear primary action. The add-expense button sits in the bottom navigation without emphasis.",
         },
         {
           number: "02",
           title: "Overloaded dashboard",
-          body: "One screen holds 8+ metrics with no priority: balance, expenses, income, goals, history. You don't know where to look.",
+          body: "One screen holds 8+ metrics with no priority: balance, expenses, income, goals, history. It is unclear what to look at first.",
         },
         {
           number: "03",
           title: "Numbers without context",
-          body: "You see a ₽47,000 balance and can't tell whether you're fine or should cut back.",
+          body: "The user sees a ₽47,000 balance but can't tell whether it is enough or they should cut back.",
         },
       ],
     },
@@ -106,7 +106,7 @@ export const fintrack: CaseStudy = {
       body: [
         "People want to stop worrying about money. Keeping a budget for its own sake bores them.",
         "More than half the participants had dropped finance apps over a hard start: long onboarding and mandatory categories. They quit before the app did anything for them.",
-        "Participants wanted the trend over the exact amount. \"Spending more than usual\" or \"within budget\" told them more than \"₽47,382.\"",
+        "Participants cared more about the trend than the exact amount. \"Spending more than usual\" or \"within budget\" was clearer to them than \"₽47,382.\"",
       ],
     },
     {
@@ -149,9 +149,9 @@ export const fintrack: CaseStudy = {
       type: "text",
       tone: "decision",
       body: [
-        "On the \"Statistics\" screen, the header and the \"Expenses\" filter set the context, and I put the key amount in the center so you read it first.",
-        "The \"Top categories\" cards put an icon next to each amount, so you compare categories at a glance.",
-        "The home screen answers one question: how much money you have right now. A large balance in the center answers it in a second.",
+        "On the \"Statistics\" screen, the header and the \"Expenses\" filter set the context, and the key amount sits in the center so it is noticed first.",
+        "The \"Top categories\" cards put an icon next to each amount, so categories are easy to compare.",
+        "The home screen shows the current balance, set large in the center.",
       ],
     },
     {
@@ -165,7 +165,7 @@ export const fintrack: CaseStudy = {
       type: "text",
       tone: "decision",
       body: [
-        "The recent-transactions list lets you check that everything was recorded right.",
+        "The recent-transactions list makes it easy to check that everything was recorded correctly.",
         "I moved the most frequent scenarios into a quick-actions block. Daily users save the most steps there.",
       ],
     },
@@ -185,7 +185,7 @@ export const fintrack: CaseStudy = {
       type: "text",
       tone: "decision",
       body: [
-        "The progress bar leans on the Zeigarnik effect: you want to finish what you've started. The amount next to it shows how much is left.",
+        "The progress bar leans on the Zeigarnik effect: people tend to finish what they have started. The amount next to it shows how much is left.",
         "In testing, participants with the progress bar called their goal \"achievable\" twice as often as those who only saw a number.",
       ],
     },
@@ -194,8 +194,8 @@ export const fintrack: CaseStudy = {
       tone: "decision",
       heading: "Lock screen",
       body: [
-        "On the lock screen the phone is already in your hand and you haven't opened another app yet. I kept the flow to a minimum: a description field, a category list, and autosave with a loader.",
-        "An undo button in the toast removes the fear of a wrong entry: you have 3–4 seconds to change your mind.",
+        "Logging an expense from the lock screen catches the user before they open another app. I kept the flow to a minimum: a description field, a category list, and autosave with a loader.",
+        "An undo button in the toast protects against accidental entries: it stays available for 3–4 seconds.",
         "In testing, participants with this flow forgot to log 1–2 expenses a week instead of 4–5.",
       ],
     },

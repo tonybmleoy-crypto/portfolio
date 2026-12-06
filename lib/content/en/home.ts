@@ -3,7 +3,7 @@ import { HomeContent } from "@/lib/types";
 export const home: HomeContent = {
   name: "Anton Lopatin",
   role: "Senior Product Designer",
-  bio: "4+ years in fintech and e-commerce, now Team Lead UX/UI at MPGO. I take products from user research to launch and check UX decisions against business metrics.",
+  bio: "4+ years in fintech and e-commerce, now Team Lead UX/UI at MPGO. I take products from user research to launch and check UX decisions against business metrics. I build AI agents into the design team's workflow, from auditing mockups to building components.",
   ctaLabel: "Let's talk?",
   products: {
     label: "My products",
@@ -82,7 +82,7 @@ export const home: HomeContent = {
       slug: "7pr",
       coverPosition: "50% 0%",
       title: "7 Prudov dev",
-      tag: "Proptech",
+      tag: "Fintech",
       description: "Designed the real-estate investor journey: sign-up, choosing an asset and the portfolio dashboard",
       image: "/images/home/7pr-card-v2.png",
       category: "product",
@@ -105,9 +105,10 @@ export const home: HomeContent = {
     heading: "About me",
     bio: [
       "I've worked in product design for over four years, mostly in fintech, investment and digital services. An interface has to help the user and do its job for the business, so I check my decisions with research and analytics.",
+      "I build neural networks into how the team works. I set up pipelines where an AI agent audits mockups, compares the kit with production and builds components, while the designer approves the plan and accepts the result. The agent records decisions and corrections in a playbook, so the team doesn't have to explain the same thing twice. With this process we brought the MPGO UI kit in line with production in 4 days.",
       "Music is the other half of my life. I've played guitar for more than eleven years: I've performed on stage, taught, and now I run my own music project. Music taught me discipline and how to fit a creative idea into a clear structure.",
       "I'm also into Japanese cars and do the wrenching myself. I'm restoring and upgrading my beat-up old Toyota right now. I like digging into the engineering and seeing separate parts come together into a working system.",
-      "Design, music and engineering have a lot in common. Each asks you to sweat the details and keep in mind the people you're making the thing for.",
+      "Design, music and engineering have a lot in common. Each requires attention to detail and to the people who will use the result.",
     ],
     contactHeading: "Get in touch",
   },

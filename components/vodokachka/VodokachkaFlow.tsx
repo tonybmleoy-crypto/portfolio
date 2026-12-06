@@ -1,5 +1,6 @@
 "use client";
 
+import { typograph } from "@/lib/typography";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -122,7 +123,7 @@ type MenuItem = {
 const HOT_ITEMS: MenuItem[] = [
   {
     id: "steak",
-    title: "Стейк из сибаса, бейби картофель",
+    title: "Стейк из\u00a0сибаса, бейби картофель",
     price: 530,
     weight: "140 г",
     image: "/images/vodokachka/thumb-steak.png",
@@ -137,7 +138,7 @@ const HOT_ITEMS: MenuItem[] = [
   },
   {
     id: "kotlety",
-    title: "Котлеты из индейки, пюре",
+    title: "Котлеты из\u00a0индейки, пюре",
     price: 800,
     weight: "260 г",
     image: "/images/vodokachka/thumb-kotlety.png",
@@ -287,12 +288,13 @@ function CoverScreen({ onStart }: { onStart: () => void }) {
 
           <div className="mt-auto pb-8">
             <h2 className="text-[22px] font-semibold leading-[1.15] text-white">
-              Хотим немного рассказать о месте, которое ты сегодня выбрал
+              {typograph("Хотим немного рассказать о месте, которое ты сегодня выбрал", "ru")}
             </h2>
             <p className="mt-3 text-[14px] leading-relaxed text-white/70">
-              Это здание появилось в 1864 году и стало первой водонасосной станцией в Западной Сибири. Оно долго время
-              было заброшено, но после реставрации в 2022 году у нас появилась возможность открыть здесь бар с кухней и
-              напитками со всего света.
+              {typograph(
+                "Это здание появилось в 1864 году и стало первой водонасосной станцией в Западной Сибири. Оно долго время было заброшено, но после реставрации в 2022 году у нас появилась возможность открыть здесь бар с кухней и напитками со всего света.",
+                "ru",
+              )}
             </p>
 
             <PressButton
@@ -302,7 +304,7 @@ function CoverScreen({ onStart }: { onStart: () => void }) {
               Смотреть меню
             </PressButton>
             <p className="mt-3 text-center text-[11px] leading-snug text-white/50">
-              Осмотрись и не забудь заглянуть в круглый зал, чтобы увидеть первый в России интерактивный бар
+              {typograph("Осмотрись и не забудь заглянуть в круглый зал, чтобы увидеть первый в России интерактивный бар", "ru")}
             </p>
           </div>
         </div>
@@ -457,7 +459,7 @@ function MenuScreen({
         {showEmpty && (
           <div className="flex h-[320px] items-center justify-center text-center text-[13.5px] text-black/35">
             Скоро добавим блюда
-            <br />в этот раздел
+            <br />в&nbsp;этот раздел
           </div>
         )}
       </div>
@@ -545,12 +547,14 @@ function DishSheetContent({
 
         <div className="mt-4 border-t border-black/[0.06] pt-3">
           <div className="flex items-center justify-between">
-            <p className="text-[14.5px] font-medium text-[#101012]">Подробнее о блюде</p>
+            <p className="text-[14.5px] font-medium text-[#101012]">Подробнее о&nbsp;блюде</p>
             <ArrowDown2 color="currentColor" variant="Linear" className="h-4 w-4 rotate-180 text-black/40" />
           </div>
           <p className="mt-2 text-[13.5px] leading-relaxed text-black/55">
-            Классическое итальянское блюдо, где нежное оссобуко из говядины, томленое с овощами и вином, подается с
-            кремовым картофельным пюре, которое отлично впитывает ароматный соус.
+            {typograph(
+              "Классическое итальянское блюдо, где нежное оссобуко из говядины, томленое с овощами и вином, подается с кремовым картофельным пюре, которое отлично впитывает ароматный соус.",
+              "ru",
+            )}
           </p>
         </div>
       </div>
@@ -618,7 +622,7 @@ function CheckoutContent({
       <button type="button" className="flex items-center justify-between py-4 text-left">
         <span className="flex items-center gap-2.5 text-[14px] text-[#101012]">
           <Sms color="currentColor" variant="Linear" className="h-4 w-4 text-black/40" />
-          Отправить чек на почту
+          Отправить чек на&nbsp;почту
         </span>
         <ArrowDown2 color="currentColor" variant="Linear" className="h-4 w-4 text-black/40" />
       </button>
@@ -627,16 +631,16 @@ function CheckoutContent({
         <label className="flex cursor-pointer items-start gap-2.5">
           <Checkbox checked={agreeFee} onChange={onAgreeFee} />
           <span className="text-[12px] leading-relaxed text-black/55">
-            Я согласен(-а) заплатить лицензионное вознаграждение 3 ₽ за доступ к платформе *****, функционал «оплата
-            заказа»
+            {typograph("Я согласен(-а) заплатить лицензионное вознаграждение 3 ₽ за доступ к платформе *****, функционал «оплата заказа»", "ru")}
           </span>
         </label>
         <label className="flex cursor-pointer items-start gap-2.5">
           <Checkbox checked={agreeTerms} onChange={onAgreeTerms} />
           <span className="text-[12px] leading-relaxed text-black/55">
-            Я ознакомлен(-а) и согласен(-а) с условиями Лицензионного соглашения нетмонет и Политикой
-            конфиденциальности и обработки персональных данных платформы ********* и даю согласие на обработку своих
-            персональных данных
+            {typograph(
+              "Я ознакомлен(-а) и согласен(-а) с условиями Лицензионного соглашения нетмонет и Политикой конфиденциальности и обработки персональных данных платформы ********* и даю согласие на обработку своих персональных данных",
+              "ru",
+            )}
           </span>
         </label>
       </div>
@@ -694,7 +698,7 @@ function SuccessContent({ qty, onBack }: { qty: number; onBack: () => void }) {
         <Image src="/images/vodokachka/cheetah.png" alt="" width={200} height={150} className="h-[120px] w-auto" />
       </motion.div>
       <h2 className="mt-2 text-[19px] font-semibold text-[#101012]">Оплата прошла успешно!</h2>
-      <p className="mt-1 text-[14px] text-black/50">Мы уже начали готовить ваш заказ</p>
+      <p className="mt-1 text-[14px] text-black/50">Мы&nbsp;уже&nbsp;начали готовить ваш заказ</p>
 
       <div className="mt-6 flex w-full items-center gap-3 rounded-2xl bg-[#fafafa] p-3">
         <div className="relative h-[64px] w-[78px] shrink-0 overflow-hidden rounded-xl">
@@ -707,7 +711,7 @@ function SuccessContent({ qty, onBack }: { qty: number; onBack: () => void }) {
       </div>
 
       <PressButton onClick={onBack} className="mt-6 w-full rounded-full bg-black/[0.05] py-4 text-[15px] font-semibold text-[#101012]">
-        Назад к меню
+        Назад к&nbsp;меню
       </PressButton>
     </div>
   );

@@ -10,7 +10,7 @@ export const linky: CaseStudy = {
   coverHeight: 1500,
   coverVideo: { mp4: "/images/linky/hero.mp4", width: 3200, height: 2000 },
   brief: {
-    problem: "You send the same links several times a day and leave the chat each time to dig them out of tabs and notes.",
+    problem: "The same links have to be sent several times a day, and each time it means leaving the chat to find them in tabs and notes.",
     did: "I did all of it myself: research, UX, visual design, the Figma UI kit, the app code, the landing page and releases.",
     result: "A Windows and macOS app that pastes a saved link into any field with Ctrl + Alt + V. Two releases shipped.",
   },
@@ -19,7 +19,7 @@ export const linky: CaseStudy = {
     {
       type: "text",
       body: [
-        "Linky lives in the tray and opens a quick menu next to your cursor on Ctrl + Alt + V. The menu holds the links and texts you send every day: a portfolio, a calendar for calls, payment details, reply templates. You pick an entry and Linky pastes it into the field where you were typing.",
+        "Linky lives in the tray and opens a quick menu next to the text cursor on Ctrl + Alt + V. The menu stores frequently sent links and texts: a portfolio, a calendar for calls, payment details, reply templates. After an entry is selected, Linky pastes it into the active text field.",
         "I built the project alone: research, UX, visual design, a UI kit in Figma, the app code, the landing page and the releases.",
       ],
     },
@@ -42,18 +42,18 @@ export const linky: CaseStudy = {
     },
     {
       type: "tips",
-      heading: "Three pains",
+      heading: "Problems",
       items: [
-        "Context switching: while you look for a link, you lose the reply you were writing",
+        "Context switching: searching for a link breaks the train of thought in the reply",
         "Links are scattered: bookmarks, notes, a messenger's saved messages, a tab you closed yesterday",
-        "The clipboard holds one thing: you copy a link and lose whatever you copied before",
+        "The clipboard holds one entry: a new link replaces whatever was copied before",
       ],
     },
     {
       type: "text",
       heading: "Who it's for",
       body: [
-        "Anyone who writes a lot lives with the same routine: designers and freelancers with a portfolio, salespeople with a calendar link, recruiters with job posts, support teams with canned replies.",
+        "The same task comes up for anyone who writes a lot: designers and freelancers with a portfolio, salespeople with a calendar link, recruiters with job posts, support teams with canned replies.",
       ],
     },
     { type: "chapter", title: "T · Task" },

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { typograph } from "@/lib/typography";
 import { Critter } from "./AgentPipeline";
 
 /**
@@ -55,7 +56,7 @@ const big = (n: string) => (
 );
 const small = (t: string) => (
   <span className="font-medium" style={{ fontSize: u(13), lineHeight: u(17) }}>
-    {t}
+    {typograph(t, "ru")}
   </span>
 );
 const fact = (key: string, tone: string, top: string, bottom: ReactNode): Face => ({
@@ -69,7 +70,7 @@ const fact = (key: string, tone: string, top: string, bottom: ReactNode): Face =
 });
 const phrase = (t: string, size: number) => (
   <span className="font-medium leading-tight tracking-[-0.02em]" style={{ fontSize: u(size) }}>
-    {t}
+    {typograph(t, "ru")}
   </span>
 );
 
@@ -129,7 +130,10 @@ function FaceView({ face }: { face: Face }) {
   if (face.node) return face.node;
   return (
     <div className="absolute inset-0 overflow-hidden rounded-[1.6cqw] bg-[color:var(--shot-paper)] shadow-card">
-      <Image src={`/images/mpgo/reel/${face.key}.png`} alt="" fill sizes="320px" quality={90} loading="eager" className="object-contain" />
+      {/* Inner margin, so the component doesn't touch the card's edges */}
+      <div className="absolute" style={{ inset: u(14) }}>
+        <Image src={`/images/mpgo/reel/${face.key}.png`} alt="" fill sizes="320px" quality={90} loading="eager" className="object-contain" />
+      </div>
     </div>
   );
 }
@@ -151,13 +155,12 @@ export function MpgoReel({ label, variant = "kit" }: { label?: string; variant?:
   const root = useRef<HTMLDivElement>(null);
   const inView = useInView(root, { amount: 0.3 });
   const [s, setS] = useState(0);
-  const [hold, setHold] = useState(false);
 
   useEffect(() => {
-    if (reduce || !inView || hold) return;
+    if (reduce || !inView) return;
     const t = setTimeout(() => setS((n) => n + 1), TICK);
     return () => clearTimeout(t);
-  }, [s, reduce, inView, hold]);
+  }, [s, reduce, inView]);
 
   return (
     <div
@@ -165,8 +168,6 @@ export function MpgoReel({ label, variant = "kit" }: { label?: string; variant?:
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      onPointerEnter={() => setHold(true)}
-      onPointerLeave={() => setHold(false)}
       className="relative aspect-[3/2] w-full overflow-hidden bg-[color:var(--background)] [container-type:inline-size]"
     >
       {/* Warm the cache, so a face that flips in is already loaded */}

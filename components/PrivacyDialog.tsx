@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { OPEN_COOKIE_SETTINGS } from "@/lib/analytics-consent";
+import { typographTree } from "@/lib/typography";
 
 export const OPEN_PRIVACY = "portfolio:privacy";
 
@@ -15,7 +16,7 @@ export function openPrivacy() {
  * kept and for how long, and how to say no.
  */
 const copy = {
-  ru: {
+  ru: typographTree({
     title: "Данные и cookies", updated: "Обновлено 29 ноября 2026 года",
     intro: "Это портфолио Антона Лопатина. Аналитика показывает, какие кейсы читают и удобно ли со мной связаться. Она работает только с твоего согласия.",
     sections: [
@@ -24,8 +25,8 @@ const copy = {
       ["Как отказаться", "Нажми «Настройки cookies» выше или внизу любой страницы и выбери «Отказаться». Сбор остановится, идентификатор удалится из браузера. Уже собранные события удалю по запросу."],
     ],
     contact: "Вопросы о данных",
-  },
-  en: {
+  }, "ru"),
+  en: typographTree({
     title: "Privacy & cookies", updated: "Updated 29 November 2026",
     intro: "This is Anton Lopatin’s portfolio. Analytics shows me which cases people read and how easy it is to reach me. It runs only with your consent.",
     sections: [
@@ -34,7 +35,7 @@ const copy = {
       ["How to decline", "Open Cookie settings above or at the bottom of any page and select Decline. Collection stops and the ID is removed from your browser. I'll delete events already collected on request."],
     ],
     contact: "Questions about data",
-  },
+  }, "en"),
 };
 
 /**

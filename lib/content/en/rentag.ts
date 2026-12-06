@@ -135,7 +135,7 @@ export const rentag: CaseStudy = {
     },
     {
       type: "highlight",
-      body: "A state model sits underneath. Without it the screen would look simple and break on the first edge case.",
+      body: "The interface is built on a state model: for each stage it defines who acts and what happens to the money. This covers the edge cases.",
     },
     {
       type: "table",
@@ -158,9 +158,9 @@ export const rentag: CaseStudy = {
     {
       type: "text",
       tone: "decision",
-      heading: "Living terms",
+      heading: "Changing terms during the work",
       body: [
-        "Scope on a building site changes after the deal starts. Rigid terms would break the first time it did, so I added revisions: both sides renegotiate the terms and keep their protection.",
+        "On a building site the scope usually changes after the deal starts. To keep fixed terms from getting in the way, I added revisions: both sides renegotiate the terms and keep the deal's protection.",
         "I proposed a dynamic deal. The sides create it with initial terms and change them along the way through Pending Revision. Either side can propose a change, both have to accept it, and the money stays in escrow the whole time.",
         "Nobody can edit a paid stage or a stage with frozen funds.",
       ],
@@ -184,7 +184,7 @@ export const rentag: CaseStudy = {
     {
       type: "text",
       tone: "decision",
-      heading: "Revision vs. arbitration",
+      heading: "Revision and arbitration",
       body: [
         "I split two scenarios. A client asks for a revision over a technical error in a document and opens arbitration over work quality or a breach of terms.",
         "The closed list of reasons stops a client from stalling a payout with a \"revision\" when the document is fine.",

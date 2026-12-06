@@ -1,5 +1,6 @@
 "use client";
 
+import { typograph } from "@/lib/typography";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { getAnalyticsConsent, OPEN_COOKIE_SETTINGS, setAnalyticsConsent, subscribeAnalyticsConsent } from "@/lib/analytics-consent";
@@ -30,7 +31,7 @@ export function CookieLinks({ className = "" }: { className?: string }) {
     <div className={`ph-no-capture flex flex-wrap items-center ${className}`}>
       <CookieSettingsButton english={english} />
       <button type="button" onClick={openPrivacy} className="nav-link">
-        {english ? "Privacy & cookies" : "Данные и cookies"}
+        {english ? "Privacy & cookies" : "Данные и\u00a0cookies"}
       </button>
     </div>
   );
@@ -124,8 +125,8 @@ export function CookieConsent({ email }: { email: string }) {
           </span>
         )}
         {english
-          ? "Analytics cookies, only with your consent. You can change it at the bottom of the page. "
-          : "Cookies для аналитики, только с твоего согласия. Изменить выбор можно внизу страницы. "}
+          ? typograph("Analytics cookies, only with your consent. You can change it at the bottom of the page. ", "en")
+          : typograph("Cookies для аналитики, только с твоего согласия. Изменить выбор можно внизу страницы. ", "ru")}
         <button type="button" onClick={openPrivacy} className="text-foreground underline underline-offset-4">
           {english ? "Details" : "Подробнее"}
         </button>
