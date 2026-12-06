@@ -129,7 +129,9 @@ export type Section =
   | { type: "insight"; label: string; body: string }
   | { type: "tips"; heading: string; items: string[]; /** "decision": orange tag instead of the neutral one. */ tone?: "decision" }
   | { type: "table"; heading?: string; columns: string[]; rows: string[][] }
-  | { type: "prototype"; caption?: string; href?: string; hrefLabel?: string };
+  | { type: "prototype"; caption?: string; href?: string; hrefLabel?: string }
+  /** The MPGO agent cycle, animated. */
+  | { type: "agentPipeline"; caption?: string };
 
 export interface CaseStudy {
   slug: string;
@@ -142,6 +144,8 @@ export interface CaseStudy {
   /** Put the intro text and the cover mockup side by side in two equal columns. */
   coverSide?: boolean;
   coverVideo?: { mp4: string; webm?: string; width: number; height: number };
+  /** An interactive cover built in code instead of the image (coverImage stays for previews). */
+  coverReel?: "mpgo";
   role?: string;
   /**
    * The case in three lines for a reader who only scans: the problem, what

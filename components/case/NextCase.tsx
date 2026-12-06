@@ -107,8 +107,8 @@ export function NextCase({
       <div className="flex flex-col items-center gap-3 pb-4 pt-2" aria-hidden>
         <div className="h-1 w-24 overflow-hidden rounded-full bg-[color:var(--fill-quiet)]">
           <div
-            className="h-full rounded-full bg-[color:var(--progress)] transition-[width] duration-150 ease-out"
-            style={{ width: `${pull * 100}%` }}
+            className="h-full origin-left rounded-full bg-[color:var(--progress)] transition-transform duration-150 ease-out motion-reduce:transition-none"
+            style={{ transform: `scaleX(${pull})` }}
           />
         </div>
         <p className="text-sm text-muted">{hint}</p>

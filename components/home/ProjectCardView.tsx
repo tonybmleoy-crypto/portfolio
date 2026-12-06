@@ -9,9 +9,10 @@ import { LinkyCover } from "./covers/LinkyCover";
 import { RentagCover } from "./covers/RentagCover";
 import { SevenPondsCover } from "./covers/SevenPondsCover";
 import { VodokachkaCover } from "./covers/VodokachkaCover";
+import { MpgoReelMix } from "../mpgo/MpgoReel";
 
 /** Covers built from layers in code, by case slug; the rest use the flat image. */
-const LIVE_COVERS: Record<string, ComponentType> = { linky: LinkyCover, fintrack: FintrackCover, "7pr": SevenPondsCover, vodokachka: VodokachkaCover, rentag: RentagCover };
+const LIVE_COVERS: Record<string, ComponentType> = { linky: LinkyCover, fintrack: FintrackCover, "7pr": SevenPondsCover, vodokachka: VodokachkaCover, rentag: RentagCover, mpgo: MpgoReelMix };
 
 /**
  * One case card: cover, title, description, timeline and users. The title link

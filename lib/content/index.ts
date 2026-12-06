@@ -7,6 +7,7 @@ import { rentag as rentagRu } from "./ru/rentag";
 import { sevenpr as sevenprRu } from "./ru/sevenpr";
 import { vodokachka as vodokachkaRu } from "./ru/vodokachka";
 import { linky as linkyRu } from "./ru/linky";
+import { mpgo as mpgoRu } from "./ru/mpgo";
 import { home as homeEn } from "./en/home";
 import { fintrack as fintrackEn } from "./en/fintrack";
 import { rentag as rentagEn } from "./en/rentag";
@@ -18,7 +19,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
   ru: {
     nav: { cv: "CV", behance: "Behance", linkedin: "LinkedIn", telegram: "Telegram", email: "Почта", back: "Назад" },
     home: homeRu,
-    caseStudies: { fintrack: fintrackRu, rentag: rentagRu, "7pr": sevenprRu, vodokachka: vodokachkaRu, linky: linkyRu },
+    caseStudies: { fintrack: fintrackRu, rentag: rentagRu, "7pr": sevenprRu, vodokachka: vodokachkaRu, linky: linkyRu, mpgo: mpgoRu },
   },
   en: {
     nav: { cv: "CV", behance: "Behance", linkedin: "LinkedIn", telegram: "Telegram", email: "Email", back: "Back" },

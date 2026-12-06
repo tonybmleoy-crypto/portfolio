@@ -67,6 +67,17 @@ export const home: HomeContent = {
       users: "370k",
     },
     {
+      slug: "mpgo",
+      coverPosition: "50% 50%",
+      title: "MPGO",
+      tag: "Дизайн-система",
+      description: "Отрефакторил UI-кит фулфилмента за 4 дня вместе с ИИ-агентом и сохранил оверрайды в тысяче инстансов",
+      image: "/images/mpgo/hero.jpg",
+      category: "product",
+      available: true,
+      timeline: "2026",
+    },
+    {
       slug: "fintrack",
       coverPosition: "50% 45%",
       title: "Fintrack",

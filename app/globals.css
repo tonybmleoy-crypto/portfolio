@@ -13,6 +13,18 @@
   /* Green used for text and for badges with a label: #34c759 is only 2.2:1 on white. */
   --accent-green-strong: #1b7f37;
   --on-accent-green: #ffffff;
+  /* Text on the solid blue and orange fills (pipeline steps). */
+  --on-accent: #ffffff;
+  /* Paper behind kit screenshots, white in both themes like the kit itself. */
+  --shot-paper: #ffffff;
+  /* Claude's own orange for the pipeline agent, the same in both themes. */
+  --claude: #d97757;
+  --claude-ink: #1a0d08;
+  /* Preloader: near-black stage, warm off-white text. */
+  --preloader-bg: #060607;
+  --preloader-fg: #f4f4f6;
+  /* Opaque stop for mask gradients; only its alpha counts. */
+  --mask-ink: #000;
 
   /* Liquid glass chrome (nav, footer, floating buttons) */
   --glass-outer-bg: linear-gradient(
@@ -55,7 +67,7 @@
   --cta-fg: #ffffff;
   --cta-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.18),
     0px 4px 14px -4px rgba(0, 0, 0, 0.22);
-  --cta-bg-hover: #ffffff;
+  --cta-bg-hover: #fafbfc;
   --cta-fg-hover: #0a0a0c;
   --cta-shadow-hover: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.7),
     0px 8px 22px -6px rgba(16, 16, 18, 0.18);
@@ -137,7 +149,7 @@
     0px 2px 4px rgba(0, 0, 0, 0.45), 0px 16px 36px rgba(0, 0, 0, 0.6);
 
   --nav-link: rgba(235, 235, 245, 0.6);
-  --nav-link-hover: #ffffff;
+  --nav-link-hover: #fafbfc;
   --nav-link-hover-bg: rgba(255, 255, 255, 0.1);
   --nav-link-active-bg: rgba(255, 255, 255, 0.14);
   --nav-link-hover-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.16),
@@ -151,7 +163,7 @@
   --cta-fg: #0a0a0c;
   --cta-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.9),
     0px 4px 14px -4px rgba(0, 0, 0, 0.5);
-  --cta-bg-hover: #ffffff;
+  --cta-bg-hover: #fafbfc;
   --cta-fg-hover: #0a0a0c;
   --cta-shadow-hover: inset 0px 1px 0px 0px rgba(255, 255, 255, 1),
     0px 8px 22px -6px rgba(0, 0, 0, 0.6);
@@ -159,7 +171,7 @@
   /* A light pill stays the strongest call to action on a dark page. */
   --hero-bg: #f2f2f4;
   --hero-fg: #0a0a0c;
-  --hero-bg-hover: #ffffff;
+  --hero-bg-hover: #fafbfc;
   --hero-fg-hover: #0a0a0c;
   /* Close and soft: a wide dark halo made the button look bigger than the
      "Резюме" one next to it. */
@@ -492,13 +504,13 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #000;
+  background: var(--preloader-bg);
   pointer-events: none;
   animation: preloader-out 420ms ease-in-out 880ms forwards;
 }
 
 .preloader-text {
-  color: #fff;
+  color: var(--preloader-fg);
   font-size: clamp(20px, 3vw, 32px);
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -548,13 +560,13 @@ html:not([lang="en"]) .preloader-text-en {
 /* Case contents row on phones: soft edges where tabs scroll past them
    (CaseContents sets the data attributes). */
 .case-tabs-row[data-fade-start="true"] {
-  mask-image: linear-gradient(to right, transparent, #000 24px);
+  mask-image: linear-gradient(to right, transparent, var(--mask-ink) 24px);
 }
 .case-tabs-row[data-fade-end="true"] {
-  mask-image: linear-gradient(to left, transparent, #000 24px);
+  mask-image: linear-gradient(to left, transparent, var(--mask-ink) 24px);
 }
 .case-tabs-row[data-fade-start="true"][data-fade-end="true"] {
-  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, var(--mask-ink) 24px, var(--mask-ink) calc(100% - 24px), transparent);
 }
 
 /* Text caret in the Linky case cover. */

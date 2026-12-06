@@ -7,6 +7,8 @@ import { sectionId } from "@/lib/caseContents";
 import { CoverVideo } from "../CoverVideo";
 import { FadeIn } from "../FadeIn";
 import { VodokachkaFlow } from "../vodokachka/VodokachkaFlow";
+import { AgentPipeline } from "../mpgo/AgentPipeline";
+import { MpgoReel } from "../mpgo/MpgoReel";
 import { ZoomImage } from "./ZoomImage";
 
 /**
@@ -78,13 +80,11 @@ function SectionView({
   section,
   id,
   nested,
-  chapter,
   labels,
 }: {
   section: Section;
   id: string;
   nested: boolean;
-  chapter: number;
   labels: Labels;
 }) {
   switch (section.type) {
@@ -93,8 +93,7 @@ function SectionView({
 
     case "chapter":
       return (
-        <div id={id} className={`${anchor} flex flex-col gap-2 px-2 pt-8 lg:pt-14`}>
-          <span className="text-sm font-medium tabular-nums text-muted">{String(chapter).padStart(2, "0")}</span>
+        <div id={id} className={`${anchor} px-2 pt-8 lg:pt-14`}>
           <h2 className="text-[28px] font-medium leading-9 tracking-[-0.025em] lg:text-[36px] lg:leading-[44px]">{section.title}</h2>
         </div>
       );
@@ -355,6 +354,14 @@ function SectionView({
         </div>
       );
 
+    case "agentPipeline":
+      return (
+        <figure className={frame}>
+          <AgentPipeline />
+          {section.caption && <Caption>{section.caption}</Caption>}
+        </figure>
+      );
+
     case "prototype":
       return (
         <div className={`${frame} flex flex-col items-center gap-5 py-8`}>
@@ -379,6 +386,15 @@ function SectionView({
 }
 
 function Cover({ caseStudy }: { caseStudy: CaseStudy }) {
+  if (caseStudy.coverReel === "mpgo") {
+    return (
+      <div className={frame}>
+        <div className={inner}>
+          <MpgoReel label={caseStudy.title} />
+        </div>
+      </div>
+    );
+  }
   if (caseStudy.coverVideo) {
     return (
       <div className={frame}>
@@ -465,8 +481,6 @@ function Summary({ caseStudy, labels }: { caseStudy: CaseStudy; labels: Labels }
 
 export function CaseBody({ caseStudy, content }: { caseStudy: CaseStudy; content: HomeContent }) {
   const nested = caseStudy.sections.some((s) => s.type === "chapter");
-  // Chapter number at each index: how many chapters up to and including it.
-  const chapterAt = caseStudy.sections.map((_, i) => caseStudy.sections.slice(0, i + 1).filter((s) => s.type === "chapter").length);
   return (
     <div data-case-content data-case-slug={caseStudy.slug} className="flex flex-col gap-4 lg:gap-6">
       {/* No fade-in on the cover: it must be on screen in the first frame, where
@@ -479,7 +493,7 @@ export function CaseBody({ caseStudy, content }: { caseStudy: CaseStudy; content
       <Summary caseStudy={caseStudy} labels={content.caseNav} />
       {caseStudy.sections.map((section, i) => (
         <FadeIn key={i}>
-          <SectionView section={section} id={sectionId(i)} nested={nested} chapter={chapterAt[i]} labels={content.caseNav} />
+          <SectionView section={section} id={sectionId(i)} nested={nested} labels={content.caseNav} />
         </FadeIn>
       ))}
     </div>
