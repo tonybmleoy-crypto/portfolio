@@ -3,7 +3,7 @@ import { HomeContent } from "@/lib/types";
 export const home: HomeContent = {
   name: "Anton Lopatin",
   role: "Senior Product Designer",
-  bio: "4+ years in fintech and e-commerce, now Team Lead UX/UI at MPGO. I take products from user research to launch and check UX decisions against business metrics. I integrate AI pipelines into product team workflows, from design audits to design-system builds.",
+  bio: "4+ years in fintech and e-commerce, now Team Lead UX/UI at Rentag. I take products from user research to launch and check UX decisions against business metrics. I integrate AI pipelines into product team workflows, from design audits to design-system builds.",
   ctaLabel: "Let's talk?",
   products: {
     label: "My products",
