@@ -2,19 +2,17 @@ import type { SocialLinks } from "@/lib/content";
 import type { Dictionary, Locale } from "@/lib/types";
 import { navLinkClass } from "@/lib/glassStyles";
 import { CookieLinks } from "./CookieConsent";
-import { EtchedLogo } from "./EtchedLogo";
 
 /**
  * Footer of the home sections (Figma: "Главная v2", node 1000:1696): no frame
  * or fill, as wide as the home container.
  *
- * The name is the etched "anton" lettering; screen readers get the full name
- * and role. Under it: availability, cookie settings and the privacy page.
+ * Under the name: cookie settings and the privacy page.
  *
  * Four contact links. The CV is left out: the profile card's "Резюме" button
  * already carries it. Mail is "Почта", not a service name.
  *
- * - Desktop: lettering and availability on the left, links on the right, their text
+ * - Desktop: name and availability on the left, links on the right, their text
  *   edge on the container edge.
  * - Tablet and phone: the two stack, so the links never wrap onto a second
  *   line. On phones the four links spread across the full width, the first and
@@ -30,10 +28,10 @@ export function SiteFooter({ dict, socialLinks }: { locale: Locale; dict: Dictio
 
   return (
     // Same width and side padding as the home container (HomeShell), so the
-    // lettering lines up with the profile card and the links with the cases column.
+    // name lines up with the profile card and the links with the cases column.
     <footer className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col gap-3 px-4 py-8 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-6 lg:py-10 xl:px-0">
       <div className="flex flex-col gap-1">
-        <EtchedLogo label={dict.home.footerName} className="mb-4 w-[168px]" />
+        <p className="font-medium leading-6 tracking-[-0.016em] text-foreground">{dict.home.footerName}</p>
         <p className="text-sm font-medium text-muted">{dict.home.contactTitle}</p>
         {/* Link text, not the hover pill, on the container edge. */}
         <CookieLinks className="-ml-4 mt-1" />

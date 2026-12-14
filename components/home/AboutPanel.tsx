@@ -22,6 +22,8 @@ export function AboutPanel({
               <p key={i}>{p}</p>
             ))}
           </div>
+          {/* Signs the text off; the name itself is in the profile card. */}
+          <div aria-hidden className="signature mt-6" />
         </div>
       </FadeIn>
 

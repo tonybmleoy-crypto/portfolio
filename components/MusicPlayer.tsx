@@ -6,6 +6,7 @@ import { motion, useMotionValue, useTransform } from "framer-motion";
 import { Pause, Play } from "iconsax-react";
 import type { Track } from "@/lib/content";
 import { Squircle } from "./Squircle";
+import { TrackWave } from "./TrackWave";
 import { innerPillStyle, outerPillStyle } from "@/lib/glassStyles";
 
 function formatTime(seconds: number) {
@@ -33,7 +34,13 @@ export function MusicPlayer({
   // Progress lives outside React so the bar can move every frame
   // without re-rendering the component.
   const progress = useMotionValue(0);
-  const width = useTransform(progress, (v) => `${Math.min(100, Math.max(0, v * 100))}%`);
+  const played = useTransform(progress, (v) => `inset(0 ${100 - Math.min(100, Math.max(0, v * 100))}% 0 0)`);
+
+  // The metadata can arrive before React listens for it.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio && audio.readyState >= HTMLMediaElement.HAVE_METADATA) setDuration(audio.duration);
+  }, []);
 
   useEffect(() => {
     if (!playing || scrubbing) return;
@@ -137,8 +144,12 @@ export function MusicPlayer({
           }}
           className="mt-4 cursor-pointer touch-none py-2"
         >
-          <div className="h-1 w-full overflow-hidden rounded-full bg-[color:var(--fill-quiet-hover)]">
-            <motion.div className="h-full rounded-full bg-foreground" style={{ width }} />
+          <div className="relative text-muted">
+            <TrackWave />
+            {/* The played part, uncovered from the left over the resting wave. */}
+            <motion.div className="absolute inset-0 text-foreground" style={{ clipPath: played }}>
+              <TrackWave />
+            </motion.div>
           </div>
         </div>
 
