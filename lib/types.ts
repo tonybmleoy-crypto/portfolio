@@ -76,7 +76,7 @@ export interface HomeContent {
     contactHeading: string;
   };
   contactTitle: string;
-  /** Name line in the site footer, e.g. "Антон Лопатин, продуктовый дизайнер". */
+  /** Name and role read out for the footer lettering, e.g. "Антон Лопатин, продуктовый дизайнер". */
   footerName: string;
 }
 

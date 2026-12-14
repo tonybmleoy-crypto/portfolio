@@ -89,6 +89,8 @@
   /* Pixel koi behind the home sections (Figma: fx/koi-body, fx/koi-spot). */
   --koi-body: rgba(16, 16, 18, 0.06);
   --koi-spot: rgba(255, 122, 61, 0.14);
+  /* Etched lettering in the footer. Hex only: the shader reads it. */
+  --logo: #4a4a4e;
   /* Reading progress on the case nav bar and the next-case pull. */
   --progress: #ff7a3d;
   --progress-from: #ff7a3d;
@@ -117,6 +119,7 @@
   data-theme on <html>. The system setting is deliberately ignored.
 */
 [data-theme="dark"] {
+  --logo: #a9a9ac;
   --background: #0a0a0c;
   --surface: #161619;
   --foreground: #f2f2f4;
