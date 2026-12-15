@@ -5,6 +5,7 @@ import { aboutHref, homeHref, playgroundHref } from "@/lib/paths";
 import { concepts } from "@/lib/content/concepts";
 import { SiteFooter } from "../SiteFooter";
 import { ContactDialog } from "./ContactDialog";
+import { GraphicsCard } from "./GraphicsCard";
 import { KoiBackground } from "./KoiBackground";
 import { ProfileCard } from "./ProfileCard";
 import { SectionTabs } from "./SectionTabs";
@@ -45,6 +46,8 @@ export function HomeShell({
       <div className="flex flex-col gap-4 pt-4 lg:flex-row lg:items-start lg:gap-10 lg:pt-6">
         <aside className="lg:sticky lg:top-6 lg:w-[400px] lg:shrink-0">
           <ProfileCard locale={locale} content={home} socialLinks={socialLinks} />
+          {/* On phones the card waits until after the sections, so it doesn't push the cases down. */}
+          <GraphicsCard locale={locale} className="mt-4 max-lg:hidden" />
         </aside>
 
         <div className="min-w-0 flex-1 lg:max-w-[680px]">
@@ -52,6 +55,7 @@ export function HomeShell({
             <SectionTabs tabs={tabs} />
           </div>
           {children}
+          <GraphicsCard locale={locale} className="mt-4 lg:hidden" />
         </div>
       </div>
 
