@@ -9,10 +9,11 @@ export const THEME_STORAGE_KEY = "theme";
 
 /**
  * Runs before first paint (injected into <head>) so the page never flashes the
- * wrong theme. Dark is the default; only a visitor who explicitly picked light
- * (stored by the toggle below) gets the light theme.
+ * wrong theme. Every new visit starts dark: the toggle's choice lives in
+ * sessionStorage, so light lasts only until the tab is closed. It also drops
+ * the choice older versions kept in localStorage, which made light stick.
  */
-export const themeInitScript = `(function(){var r=document.documentElement;try{if(localStorage.getItem("${THEME_STORAGE_KEY}")!=="light"){r.setAttribute("data-theme","dark")}}catch(e){r.setAttribute("data-theme","dark")}})()`;
+export const themeInitScript = `(function(){var r=document.documentElement;try{localStorage.removeItem("${THEME_STORAGE_KEY}")}catch(e){}try{if(sessionStorage.getItem("${THEME_STORAGE_KEY}")!=="light"){r.setAttribute("data-theme","dark")}}catch(e){r.setAttribute("data-theme","dark")}})()`;
 
 function applyThemeAttribute(dark: boolean) {
   const root = document.documentElement;
@@ -23,7 +24,7 @@ function applyThemeAttribute(dark: boolean) {
   }
 
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, dark ? "dark" : "light");
+    sessionStorage.setItem(THEME_STORAGE_KEY, dark ? "dark" : "light");
   } catch {
     // Private mode blocks storage. The choice still applies to this page.
   }
