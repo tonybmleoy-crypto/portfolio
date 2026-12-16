@@ -20,18 +20,24 @@ export function CaseCard({
   project,
   locale,
   backLabel,
+  backHref,
+  tags: extraTags,
 }: {
   caseStudy: CaseStudy;
   project?: ProjectCard;
   locale: Locale;
   backLabel: string;
+  /** Where the back arrow leads; the home page by default. Blog articles go back to the blog. */
+  backHref?: string;
+  /** Labels to show instead of the project's tag and timeline (a blog article's date). */
+  tags?: string[];
 }) {
-  const tags = [project?.tag, project?.timeline].filter(Boolean) as string[];
+  const tags = extraTags ?? ([project?.tag, project?.timeline].filter(Boolean) as string[]);
   return (
     <ViewTransition name="side-card" share="side-morph" default="none">
     <div className="flex flex-col gap-5 rounded-[32px] bg-surface p-6 shadow-card lg:rounded-[36px] lg:p-8">
       <div className="flex items-start justify-between gap-3">
-        <Link href={homeHref(locale)} aria-label={backLabel} title={backLabel} className={cornerButton}>
+        <Link href={backHref ?? homeHref(locale)} aria-label={backLabel} title={backLabel} className={cornerButton}>
           <ArrowLeft2 color="currentColor" size={20} variant="Linear" />
         </Link>
         <div className="flex gap-2 lg:gap-3">

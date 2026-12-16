@@ -36,7 +36,7 @@ export function SectionTabs({ tabs }: { tabs: SectionTab[] }) {
             href={tab.href}
             aria-current={active ? "page" : undefined}
             data-active={active}
-            className={`relative flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors duration-300 max-lg:flex-1 ${
+            className={`relative flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors duration-300 max-lg:flex-1 max-sm:px-2.5 ${
               active ? "text-background" : "hover:bg-[color:var(--fill-quiet)]"
             }`}
           >

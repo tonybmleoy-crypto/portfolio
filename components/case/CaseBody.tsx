@@ -1,7 +1,7 @@
 import { ViewTransition, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Chart, QuoteUp, Star1, TaskSquare, TickCircle } from "iconsax-react";
+import { Chart, ExportSquare, QuoteUp, Star1, TaskSquare, TickCircle } from "iconsax-react";
 import type { CaseStudy, HomeContent, Section, TextParagraph } from "@/lib/types";
 import { sectionId } from "@/lib/caseContents";
 import { CoverVideo } from "../CoverVideo";
@@ -377,6 +377,22 @@ function SectionView({
               {section.hrefLabel ?? "Open fullscreen"}
             </Link>
           )}
+        </div>
+      );
+
+    case "link":
+      return (
+        <div className={`${card} flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between`}>
+          {section.caption && <p className="leading-6 tracking-[-0.016em] text-muted">{section.caption}</p>}
+          <a
+            href={section.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none"
+          >
+            {section.label}
+            <ExportSquare {...iconProps} />
+          </a>
         </div>
       );
 

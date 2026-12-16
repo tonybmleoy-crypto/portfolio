@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { SocialLinks } from "@/lib/content";
 import type { Dictionary, Locale } from "@/lib/types";
-import { aboutHref, homeHref, playgroundHref } from "@/lib/paths";
+import { aboutHref, blogHref, homeHref, playgroundHref } from "@/lib/paths";
+import { posts } from "@/lib/content/ru/posts";
 import { concepts } from "@/lib/content/concepts";
 import { SiteFooter } from "../SiteFooter";
 import { ContactDialog } from "./ContactDialog";
@@ -34,6 +35,8 @@ export function HomeShell({
   const tabs = [
     { href: homeHref(locale), label: home.sectionsNav.projects, count: home.projects.length },
     { href: playgroundHref(locale), label: home.sectionsNav.playground, count: concepts.length },
+    // Russian only for now: the articles have no English version.
+    ...(locale === "ru" ? [{ href: blogHref(), label: "Блог", count: posts.length }] : []),
     { href: aboutHref(locale), label: home.sectionsNav.about },
   ];
 

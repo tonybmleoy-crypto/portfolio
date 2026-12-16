@@ -130,6 +130,8 @@ export type Section =
   | { type: "tips"; heading: string; items: string[]; /** "decision": orange tag instead of the neutral one. */ tone?: "decision" }
   | { type: "table"; heading?: string; columns: string[]; rows: string[][] }
   | { type: "prototype"; caption?: string; href?: string; hrefLabel?: string }
+  /** A button to an outside page, e.g. a published tool the text talks about. */
+  | { type: "link"; href: string; label: string; caption?: string }
   /** The MPGO agent cycle, animated. */
   | { type: "agentPipeline"; caption?: string };
 
@@ -153,6 +155,17 @@ export interface CaseStudy {
    */
   brief?: { problem: string; did: string; result: string };
   sections: Section[];
+}
+
+/** A blog article. Rendered with the case page's blocks, so it shares their look. */
+export interface Post extends CaseStudy {
+  /** ISO date, e.g. "2026-12-16". */
+  date: string;
+  /** The date as shown, e.g. "16 декабря 2026". */
+  dateLabel: string;
+  /** One or two lines for the blog list. */
+  excerpt: string;
+  readingTime?: string;
 }
 
 export interface Dictionary {
